@@ -145,10 +145,12 @@ export const positions: Position[] = [
     kind: "employment",
     org: "IM Digital",
     orgUrl: "https://www.imdigital.com",
-    // Operator, 2026-11-28: starts 2026-12-01. Nothing here describes the
-    // role beyond its title. The summary is the firm's own public description
-    // (imdigital.com, read 2026-11-28); duties and plans are not public and
-    // stay out of this file until there is published work to point to.
+    // Operator, 2026-11-28: starts 2026-12-01, and the site names the role
+    // from 2026-11-28 on his instruction, ahead of the start. Nothing here
+    // describes the role beyond its title. The summary is the firm's own
+    // public description (imdigital.com, read 2026-11-28); duties and plans
+    // are not public and stay out of this file until there is published work
+    // to point to.
     title: "Director of Solutions Architecture",
     start: "2026-12",
     end: null,
@@ -448,9 +450,12 @@ export const positions: Position[] = [
 ];
 
 /**
- * The employment entry with no end date. Every "current role" label, job
- * title, and `worksFor` on the site reads this, so a job change is one edit
- * to `positions` above.
+ * The employment entry with no end date. The "Current role" rows on /about
+ * and /cv, every `jobTitle`, and every `worksFor` read this. Four pieces of
+ * prose name the role by hand and need their own edit on a job change: the
+ * "A little about me" paragraph in page.tsx, the biography in
+ * about/page.tsx, the first entry in now/page.tsx, and the About and Now
+ * keywords in search/page.tsx.
  */
 export const currentEmployment = positions.find(
   (position) => position.kind === "employment" && position.end === null,

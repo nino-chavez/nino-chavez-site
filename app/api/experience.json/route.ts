@@ -80,19 +80,12 @@ export async function GET() {
 					// career.ts carries only the employer's public description for
 					// the current role, so this entry lists no responsibilities.
 					description: currentPosition.summary,
+					// No `location`: where the firm is based is not a fact this
+					// site carries.
 					worksFor: {
 						'@type': 'Organization',
 						name: currentPosition.org,
-						url: currentPosition.orgUrl,
-						location: {
-							'@type': 'Place',
-							address: {
-								'@type': 'PostalAddress',
-								addressLocality: 'Chicago',
-								addressRegion: 'IL',
-								addressCountry: 'US'
-							}
-						}
+						url: currentPosition.orgUrl
 					}
 				}
 			},
@@ -104,7 +97,7 @@ export async function GET() {
 					roleName: commerce.title,
 					startDate: commerce.start,
 					endDate: commerce.end,
-					isCurrentRole: false,
+					isCurrentRole: commerce.end === null,
 					employmentType: 'FULL_TIME',
 					description:
 						'Led product architecture for an enterprise commerce platform, building scalable systems that power commerce experiences with AI-native development practices.',

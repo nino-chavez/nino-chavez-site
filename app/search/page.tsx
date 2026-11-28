@@ -37,7 +37,7 @@ const sitePages = [
     description:
       "What I’m working on across solutions architecture, the public site, AI-assisted work, and volleyball operations.",
     keywords:
-      "current focus IM Digital solutions architecture site redesign agents Blueprint Film Room volleyball Rally HQ Let's Pepper Flickday Media active December 2026",
+      "current focus IM Digital solutions architecture site redesign agents Blueprint Film Room volleyball Rally HQ Let's Pepper Flickday Media active November 2026",
   },
   {
     kind: "Directory",

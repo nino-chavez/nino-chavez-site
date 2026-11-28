@@ -11,10 +11,10 @@ export const metadata = {
 const currentFocus = [
   {
     area: "Professional",
-    state: "Current role",
+    state: "Starting",
     title: "Solutions architecture at IM Digital",
     description:
-      "I’m Director of Solutions Architecture at IM Digital, an independent commerce consultancy. My work there is private.",
+      "I start as Director of Solutions Architecture at IM Digital, an independent commerce consultancy, on 1 December 2026.",
     href: "/about",
     action: "About Nino",
   },
@@ -80,7 +80,7 @@ export default function NowPage() {
         <div className="now-opening__register page-shell">
           <span>What I’m working on now</span>
           <span>Chicago</span>
-          <time dateTime="2026-12-01">1 December 2026</time>
+          <time dateTime="2026-11-28">28 November 2026</time>
         </div>
 
         <div className="now-opening__stage page-shell">

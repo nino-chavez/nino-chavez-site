@@ -764,7 +764,7 @@ test("renders About as a personal profile instead of a services or route-design 
   assert.match(searchHtml, /About Nino Chavez/);
 });
 
-test("states one current role, from career.ts, on every page and endpoint", async () => {
+test("states one current role on every page and endpoint", async () => {
   const title = "Director of Solutions Architecture";
   const org = "IM Digital";
   const [homeHtml, aboutHtml, cvHtml, nowHtml, person, contact, expertise, experience] =
@@ -796,7 +796,11 @@ test("states one current role, from career.ts, on every page and endpoint", asyn
   assert.match(cvHtml, /Jan 2026 – Nov 2026/);
   assert.match(cvHtml, /commerce\.com/);
   for (const [path, html] of [["/", homeHtml], ["/about", aboutHtml], ["/now", nowHtml]]) {
-    assert.doesNotMatch(html, /commerce\.com/, `${path} should not name the previous employer`);
+    assert.doesNotMatch(
+      visibleDocument(html),
+      /Product Architect at commerce\.com|Product architecture at commerce\.com|<dd>commerce\.com<\/dd>/,
+      `${path} should not state the previous role as current`,
+    );
   }
 
   // Structured data: every Person node agrees on the title and the employer.
@@ -870,7 +874,11 @@ test("renders Now as current work and Links as the selected grouped directory", 
     ]);
 
   assert.match(nowHtml, /What I’m working on now/);
-  assert.match(nowHtml, /dateTime="2026-12-01">1 December 2026/);
+  assert.match(nowHtml, /dateTime="2026-11-28">28 November 2026/);
+  assert.match(
+    nowHtml,
+    /I start as Director of Solutions Architecture at IM Digital, an independent commerce consultancy, on 1 December 2026\./,
+  );
   assert.match(nowHtml, /Four things have my attention/);
   assert.match(nowHtml, /Solutions architecture at IM Digital/);
   assert.match(nowHtml, /Maintaining the public site/);
