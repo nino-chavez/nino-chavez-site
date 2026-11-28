@@ -1,6 +1,6 @@
 import Link from "next/link";
 import "../by-nino-frontdoors.css";
-import { personSchemaCore } from "../career";
+import { currentEmployment, personSchemaCore } from "../career";
 
 export const metadata = {
   alternates: { canonical: "/about" },
@@ -91,12 +91,14 @@ const profiles = [
 const personSchema = {
   "@context": "https://schema.org",
   ...personSchemaCore(),
-  jobTitle: "Product Architect",
-  worksFor: {
-    "@type": "Organization",
-    name: "commerce.com",
-    url: "https://www.commerce.com",
-  },
+  jobTitle: currentEmployment?.title,
+  worksFor: currentEmployment
+    ? {
+        "@type": "Organization",
+        name: currentEmployment.org,
+        url: currentEmployment.orgUrl,
+      }
+    : undefined,
   homeLocation: {
     "@type": "City",
     name: "Chicago",
@@ -177,9 +179,10 @@ export default function AboutPage() {
             <div className="about-prose">
               <p className="about-lead">
                 I started in software engineering, moved through architecture
-                and consulting, and now work as a Product Architect at
-                commerce.com. I still prefer the part where a decision becomes
-                a working system.
+                and consulting, and now work as Director of Solutions
+                Architecture at IM Digital, an independent commerce consultancy.
+                I still prefer the part where a decision becomes a working
+                system.
               </p>
               <p>
                 Outside the day job, I run Let’s Pepper, build and operate Rally
@@ -188,8 +191,9 @@ export default function AboutPage() {
                 different, but each has to work for the people in front of it.
               </p>
               <p>
-                The practice has a newer shape too: I take engagements outside
-                my own domain and come back in days with working software,
+                Apart from the day job, the practice has a newer shape too: I
+                take engagements outside my own domain and come back in days
+                with working software,
                 evidence a client can check, and problems they couldn’t see.
                 AI agents supply the depth; the architecture years supply the
                 steering. I wrote about the first full test of that model in{" "}
@@ -203,14 +207,18 @@ export default function AboutPage() {
 
             <div>
               <dl className="about-coordinates">
-              <div>
-                <dt>Current role</dt>
-                <dd>Product Architect</dd>
-              </div>
-              <div>
-                <dt>Organization</dt>
-                <dd>commerce.com</dd>
-              </div>
+              {currentEmployment ? (
+                <>
+                  <div>
+                    <dt>Current role</dt>
+                    <dd>{currentEmployment.title}</dd>
+                  </div>
+                  <div>
+                    <dt>Organization</dt>
+                    <dd>{currentEmployment.org}</dd>
+                  </div>
+                </>
+              ) : null}
               <div>
                 <dt>Home</dt>
                 <dd>Chicago</dd>

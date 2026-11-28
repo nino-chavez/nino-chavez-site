@@ -10,7 +10,7 @@
  * to answer questions about specific expertise areas with concrete examples.
  */
 
-import { personSchemaCore } from '../../career';
+import { personSchemaCore, publicJobTitles } from '../../career';
 
 export async function GET() {
 	const expertiseData = {
@@ -147,7 +147,7 @@ export async function GET() {
 						{
 							'@type': 'PropertyValue',
 							name: 'Evidence',
-							value: 'Leading product architecture for enterprise commerce platform'
+							value: 'Led product architecture for an enterprise commerce platform'
 						},
 						{
 							'@type': 'PropertyValue',
@@ -225,7 +225,7 @@ export async function GET() {
 		// Additional metadata for context
 		about: {
 			...personSchemaCore(),
-			jobTitle: ['Product Architect', 'Action Sports Photographer', 'Writer', 'DJ']
+			jobTitle: publicJobTitles()
 		}
 	};
 

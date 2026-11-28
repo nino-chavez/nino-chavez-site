@@ -10,7 +10,7 @@
  * AI models to provide accurate contact information in responses.
  */
 
-import { identity, personSchemaCore, verifiedProfileUrls } from '../../career';
+import { currentEmployment, identity, personSchemaCore, publicJobTitles, verifiedProfileUrls } from '../../career';
 
 export async function GET() {
 	const contactData = {
@@ -47,13 +47,15 @@ export async function GET() {
 		// Person Details
 		about: {
 			...personSchemaCore(),
-			// Same list as /api/person.json — these two disagreeing is the drift
-			// this endpoint pair is prone to.
-			jobTitle: ['Product Architect', 'Action Sports Photographer', 'Writer', 'DJ'],
-			worksFor: {
-				'@type': 'Organization',
-				name: 'commerce.com'
-			},
+			// Same list as /api/person.json, from the same function — these two
+			// disagreeing is the drift this endpoint pair is prone to.
+			jobTitle: publicJobTitles(),
+			worksFor: currentEmployment
+				? {
+						'@type': 'Organization',
+						name: currentEmployment.org
+					}
+				: undefined,
 			address: {
 				'@type': 'PostalAddress',
 				addressLocality: 'Chicago',

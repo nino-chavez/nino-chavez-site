@@ -4,6 +4,7 @@ import "../by-nino-library.css";
 import Link from "next/link";
 import {
   careerStartYear,
+  currentEmployment,
   education,
   identity,
   personSchemaCore,
@@ -101,10 +102,6 @@ const otherEngagements = positions.filter(
   (position) => position.kind !== "employment",
 );
 
-const currentEmployment = positions.find(
-  (position) => position.kind === "employment" && position.end === null,
-);
-
 const skillGroups = [
   { label: "AI and agents", items: skills.aiAgentic },
   { label: "Engineering", items: skills.engineering },
@@ -144,7 +141,7 @@ const personSchema = {
     ? {
         "@type": "Organization",
         name: currentEmployment.org,
-        url: "https://commerce.com",
+        url: currentEmployment.orgUrl,
       }
     : undefined,
   homeLocation: {
