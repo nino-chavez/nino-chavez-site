@@ -16,7 +16,7 @@
  * dual-register note; this file must not hand-write a number career.ts carries.
  */
 
-import { positions, careerStartYear, yearsOfPractice, identity, personSchemaCore } from '../../career';
+import { positions, careerStartYear, currentEmployment, yearsOfPractice, identity, personSchemaCore } from '../../career';
 
 function findPosition(org: string) {
 	const position = positions.find((p) => p.org === org);
@@ -27,11 +27,12 @@ function findPosition(org: string) {
 }
 
 export async function GET() {
-	const currentPosition = positions.find((p) => p.kind === 'employment' && p.end === null);
+	const currentPosition = currentEmployment;
 	if (!currentPosition) {
 		throw new Error('career.ts: expected a current employment position');
 	}
 
+	const commerce = findPosition('commerce.com');
 	const song = findPosition('Accenture Song');
 	const capgemini = findPosition('Capgemini');
 	const peapod = findPosition('Peapod Digital Labs');
@@ -50,7 +51,7 @@ export async function GET() {
 
 	// The 1999-2015 span rolls up every career.ts position tagged
 	// "early-career" into a single "Various Roles" entry, matching the rollup
-	// this endpoint has always shown (7 items, not 15).
+	// this endpoint has always shown (8 items, not 16).
 	const earlyCareer = positions.filter((p) => p.tags?.includes('early-career'));
 	const earlyCareerStart = earlyCareer.map((p) => p.start).sort()[0] ?? '';
 	const earlyCareerEnd = earlyCareer.map((p) => p.end ?? '').sort().at(-1) ?? '';
@@ -64,7 +65,7 @@ export async function GET() {
 		'@type': 'ItemList',
 		name: 'Nino Chavez - Professional Experience',
 		description: `Chronological work history spanning ${yearsExperience} years in enterprise architecture`,
-		numberOfItems: 7,
+		numberOfItems: 8,
 		itemListElement: [
 			{
 				'@type': 'ListItem',
@@ -76,17 +77,13 @@ export async function GET() {
 					endDate: currentPosition.end, // Current role
 					isCurrentRole: true,
 					employmentType: 'FULL_TIME',
-					description:
-						'Leading product architecture for enterprise commerce platform, building scalable systems that power commerce experiences with AI-native development practices.',
-					responsibilities: [
-						'Product architecture for enterprise commerce platform',
-						'Building scalable systems that power commerce experiences',
-						'AI-native development practices',
-						'Technical leadership and system design'
-					],
+					// career.ts carries only the employer's public description for
+					// the current role, so this entry lists no responsibilities.
+					description: currentPosition.summary,
 					worksFor: {
 						'@type': 'Organization',
 						name: currentPosition.org,
+						url: currentPosition.orgUrl,
 						location: {
 							'@type': 'Place',
 							address: {
@@ -102,6 +99,40 @@ export async function GET() {
 			{
 				'@type': 'ListItem',
 				position: 2,
+				item: {
+					'@type': 'EmployeeRole',
+					roleName: commerce.title,
+					startDate: commerce.start,
+					endDate: commerce.end,
+					isCurrentRole: false,
+					employmentType: 'FULL_TIME',
+					description:
+						'Led product architecture for an enterprise commerce platform, building scalable systems that power commerce experiences with AI-native development practices.',
+					responsibilities: [
+						'Product architecture for enterprise commerce platform',
+						'Building scalable systems that power commerce experiences',
+						'AI-native development practices',
+						'Technical leadership and system design'
+					],
+					worksFor: {
+						'@type': 'Organization',
+						name: commerce.org,
+						url: commerce.orgUrl,
+						location: {
+							'@type': 'Place',
+							address: {
+								'@type': 'PostalAddress',
+								addressLocality: 'Chicago',
+								addressRegion: 'IL',
+								addressCountry: 'US'
+							}
+						}
+					}
+				}
+			},
+			{
+				'@type': 'ListItem',
+				position: 3,
 				item: {
 					'@type': 'EmployeeRole',
 					roleName: song.title,
@@ -135,7 +166,7 @@ export async function GET() {
 			},
 			{
 				'@type': 'ListItem',
-				position: 3,
+				position: 4,
 				item: {
 					'@type': 'EmployeeRole',
 					roleName: capgemini.title,
@@ -167,7 +198,7 @@ export async function GET() {
 			},
 			{
 				'@type': 'ListItem',
-				position: 4,
+				position: 5,
 				item: {
 					'@type': 'EmployeeRole',
 					roleName: 'Domain Architect',
@@ -198,7 +229,7 @@ export async function GET() {
 			},
 			{
 				'@type': 'ListItem',
-				position: 5,
+				position: 6,
 				item: {
 					'@type': 'EmployeeRole',
 					roleName: 'Managing Enterprise Architect',
@@ -240,7 +271,7 @@ export async function GET() {
 			},
 			{
 				'@type': 'ListItem',
-				position: 6,
+				position: 7,
 				item: {
 					'@type': 'EmployeeRole',
 					roleName: 'Managing Enterprise Architect',
@@ -271,7 +302,7 @@ export async function GET() {
 			},
 			{
 				'@type': 'ListItem',
-				position: 7,
+				position: 8,
 				item: {
 					'@type': 'EmployeeRole',
 					roleName: 'Software Engineering & Engineering Lead',

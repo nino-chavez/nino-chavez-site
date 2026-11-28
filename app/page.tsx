@@ -1,13 +1,9 @@
 import Link from "next/link";
-import { identity, personId, personSchemaCore, positions } from "./career";
+import { currentEmployment, identity, personId, personSchemaCore } from "./career";
 
 export const metadata = {
   alternates: { canonical: "https://ninochavez.co/" },
 };
-
-const currentEmployment = positions.find(
-  (position) => position.kind === "employment" && position.end === null,
-);
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -93,7 +89,7 @@ export default function Home() {
         <img src="/work/nino.jpg" alt="Portrait of Nino Chavez" width="727" height="727" loading="lazy" />
         <div className="about-copy">
           <h2 id="about-title">A little about me</h2>
-          <p>I started in software engineering, moved through architecture and consulting, and now work as a Product Architect at commerce.com. I still prefer the part where a decision becomes a working system.</p>
+          <p>I started in software engineering, moved through architecture and consulting, and now work as Director of Solutions Architecture at IM Digital, an independent commerce consultancy. I still prefer the part where a decision becomes a working system.</p>
           <p>Outside the day job, I run Let’s Pepper, build and operate Rally HQ, shoot volleyball through Flickday Media, publish Signal Dispatch, and keep a music practice on SoundCloud.</p>
           <p className="about-actions"><Link href="/about">About</Link></p>
         </div>

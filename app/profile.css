@@ -290,6 +290,7 @@
   .profile-site #main .about-opening__copy > p:last-child { font-size: 1.05rem; }
   .profile-site #main .about-biography { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .profile-site #main .about-coordinates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+  .profile-site #main .about-coordinates > div { align-content: start; }
   .profile-site #main :is(.about-practice-register > div, .links-group li > a) { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .profile-site #main :is(.about-practice-register a, .links-group li b) { grid-column: 1; }
   .profile-site #main .about-continuations a { grid-template-columns: minmax(0, 1fr) 20px; gap: 6px 12px; }

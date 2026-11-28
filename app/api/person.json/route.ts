@@ -27,16 +27,17 @@
  * not hand-write a career fact career.ts already carries.
  */
 
-import { personSchemaCore, positions, yearsOfPractice } from '../../career';
+import { currentEmployment, personSchemaCore, positions, publicJobTitles, yearsOfPractice } from '../../career';
 
 export async function GET() {
-	const currentPosition = positions.find((p) => p.kind === 'employment' && p.end === null);
+	const currentPosition = currentEmployment;
 	if (!currentPosition) {
 		throw new Error('career.ts: expected a current employment position');
 	}
 
-	const majorEmployers = positions.filter(
-		(p) => p.kind === 'employment' && !p.tags?.includes('early-career')
+	// Employers he has left. The current one is `worksFor`, not an alumnus tie.
+	const pastMajorEmployers = positions.filter(
+		(p) => p.kind === 'employment' && p.end !== null && !p.tags?.includes('early-career')
 	);
 
 	const flagship = positions.find((p) => p.org === 'Accenture Interactive');
@@ -62,16 +63,16 @@ export async function GET() {
 		...personSchemaCore(),
 		// /links introduces him as "Photographer. DJ. Writer. Builder." The day
 		// job stays first — it is still the day job — but it was the whole list.
-		jobTitle: [currentPosition.title, 'Action Sports Photographer', 'Writer', 'DJ'],
+		jobTitle: publicJobTitles(),
 		description:
-			'Chicago-based maker working across software, photography, music, and writing. Writing code since 1999; day job is product architect at commerce.com. Runs Signal X Studio, the holding company behind Let’s Pepper, Rally HQ, Flickday Media, VolleyRX, QuantifAI, and Zero Specs. Shoots action sports and volleyball with a 20,000+ image archive, writes the Signal Dispatch blog, and DJs house and disco.',
+			`Chicago-based maker working across software, photography, music, and writing. Writing code since 1999; day job is ${currentPosition.title} at ${currentPosition.org}. Runs Signal X Studio, the holding company behind Let’s Pepper, Rally HQ, Flickday Media, VolleyRX, QuantifAI, and Zero Specs. Shoots action sports and volleyball with a 20,000+ image archive, writes the Signal Dispatch blog, and DJs house and disco.`,
 		email: 'nino@ninochavez.co',
 
 		// Current Employment
 		worksFor: {
 			'@type': 'Organization',
 			name: currentPosition.org,
-			url: 'https://commerce.com'
+			url: currentPosition.orgUrl
 		},
 
 		// The ventures, from the brand list on /links. `affiliation` rather than
@@ -162,7 +163,11 @@ export async function GET() {
 		hasOccupation: [
 			{
 				'@type': 'Occupation',
-				name: currentPosition.title,
+				// The occupation, not the current job title: the responsibilities
+				// and skills below describe the career, and attaching them to the
+				// current title would read as a description of the current
+				// employer's work. `jobTitle` above carries the title.
+				name: 'Solution Architect',
 				occupationLocation: {
 					'@type': 'City',
 					name: 'Chicago',
@@ -199,8 +204,9 @@ export async function GET() {
 		// startDate/endDate on a bare Organization, which schema.org does not
 		// define — a conforming parser drops them, so the timeline read as six
 		// undated employers. The dated version is /api/experience.json, which
-		// carries all six as EmployeeRole plus the 1999-2015 span before them.
-		alumniOf: majorEmployers.map((p) => ({ '@type': 'Organization', name: p.org })),
+		// carries the current role and all six past employers as EmployeeRole,
+		// plus the 1999-2015 span before them.
+		alumniOf: pastMajorEmployers.map((p) => ({ '@type': 'Organization', name: p.org })),
 		subjectOf: {
 			'@type': 'DataFeed',
 			name: 'Nino Chavez - Professional Experience',

@@ -50,6 +50,8 @@ export type PositionKind = "employment" | "contract" | "volunteer";
 export type Position = {
   kind: PositionKind;
   org: string;
+  /** the employer's own site; renderers link `worksFor` to it */
+  orgUrl?: string;
   /** public practice title (site register) */
   title: string;
   /** HR/official title when it differs — LinkedIn Experience entries keep this */
@@ -141,7 +143,24 @@ export const precisionLocks = [
 export const positions: Position[] = [
   {
     kind: "employment",
+    org: "IM Digital",
+    orgUrl: "https://www.imdigital.com",
+    // Operator, 2026-11-28: starts 2026-12-01. Nothing here describes the
+    // role beyond its title. The summary is the firm's own public description
+    // (imdigital.com, read 2026-11-28); duties and plans are not public and
+    // stay out of this file until there is published work to point to.
+    title: "Director of Solutions Architecture",
+    start: "2026-12",
+    end: null,
+    location: "Greater Chicago Area",
+    summary: "IM Digital is an independent commerce consultancy.",
+    bullets: [],
+    tags: ["current"],
+  },
+  {
+    kind: "employment",
     org: "commerce.com",
+    orgUrl: "https://www.commerce.com",
     title: "Product Architect",
     // Both titles are real (operator, 2026-08-08): Workday says Product
     // Architect; a re-org moved the seat from the Product team to Global
@@ -149,17 +168,17 @@ export const positions: Position[] = [
     // the site keeps Product Architect.
     officialTitle: "Enterprise Solution Architect",
     start: "2026-01",
-    end: null,
+    // Operator, 2026-11-28: left in November 2026.
+    end: "2026-11",
     location: "Greater Chicago Area",
     summary:
-      "Designing AI-native products and features for the commerce platforms that power modern retail.",
+      "Designed AI-native products and features for the commerce platforms that power modern retail.",
     bullets: [
       {
-        text: "Define product architecture for enterprise commerce platforms, aligning AI-assisted delivery patterns with product strategy.",
-        tags: ["current"],
+        text: "Defined product architecture for enterprise commerce platforms, aligning AI-assisted delivery patterns with product strategy.",
+        tags: ["architecture", "commerce"],
       },
     ],
-    tags: ["current"],
   },
   {
     kind: "employment",
@@ -427,6 +446,29 @@ export const positions: Position[] = [
     tags: ["volunteer", "volleyball"],
   },
 ];
+
+/**
+ * The employment entry with no end date. Every "current role" label, job
+ * title, and `worksFor` on the site reads this, so a job change is one edit
+ * to `positions` above.
+ */
+export const currentEmployment = positions.find(
+  (position) => position.kind === "employment" && position.end === null,
+);
+
+/**
+ * The job-title list the Person endpoints publish: the day job first, then
+ * the three practices /links introduces him by. One list, because the
+ * endpoints hand-writing it separately is how they came to disagree.
+ */
+export function publicJobTitles(): string[] {
+  return [
+    ...(currentEmployment ? [currentEmployment.title] : []),
+    "Action Sports Photographer",
+    "Writer",
+    "DJ",
+  ];
+}
 
 /**
  * Pointers into the work registry (data.ts). Claims, states, and links stay

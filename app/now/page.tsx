@@ -12,9 +12,9 @@ const currentFocus = [
   {
     area: "Professional",
     state: "Current role",
-    title: "Product architecture at commerce.com",
+    title: "Solutions architecture at IM Digital",
     description:
-      "My work at commerce.com is private. Publicly, I’m testing whether the methods I use on smaller products still work inside a larger organization.",
+      "I’m Director of Solutions Architecture at IM Digital, an independent commerce consultancy. My work there is private.",
     href: "/about",
     action: "About Nino",
   },
@@ -80,7 +80,7 @@ export default function NowPage() {
         <div className="now-opening__register page-shell">
           <span>What I’m working on now</span>
           <span>Chicago</span>
-          <time dateTime="2026-07-30">30 July 2026</time>
+          <time dateTime="2026-12-01">1 December 2026</time>
         </div>
 
         <div className="now-opening__stage page-shell">

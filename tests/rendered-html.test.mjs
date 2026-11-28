@@ -718,7 +718,7 @@ test("renders the complete Signal Dispatch publication and real article handoffs
 test("renders About as a personal profile instead of a services or route-design page", async () => {
   const [aboutHtml, searchHtml] = await Promise.all([
     htmlFor("/about"),
-    htmlFor("/search?q=commerce.com"),
+    htmlFor("/search?q=IM%20Digital"),
   ]);
 
   assert.match(aboutHtml, /About Nino Chavez/);
@@ -728,7 +728,10 @@ test("renders About as a personal profile instead of a services or route-design 
   );
   assert.match(aboutHtml, /more than 25 years/);
   assert.match(aboutHtml, /Building since 1999/);
-  assert.match(aboutHtml, /Product Architect at commerce\.com/);
+  assert.match(
+    aboutHtml,
+    /Director of Solutions Architecture at IM Digital, an independent commerce consultancy/,
+  );
   assert.match(aboutHtml, /Let’s Pepper/);
   assert.match(aboutHtml, /Rally HQ/);
   assert.match(aboutHtml, /Flickday Media/);
@@ -751,7 +754,7 @@ test("renders About as a personal profile instead of a services or route-design 
   );
   assert.match(aboutHtml, /type="application\/ld\+json"/);
   assert.match(aboutHtml, /"@type":"Person"/);
-  assert.match(aboutHtml, /"jobTitle":"Product Architect"/);
+  assert.match(aboutHtml, /"jobTitle":"Director of Solutions Architecture"/);
   assert.doesNotMatch(aboutHtml, /Durable biography stays separate/);
   assert.doesNotMatch(aboutHtml, /Human-authorized, agent-executed/);
   assert.doesNotMatch(aboutHtml, /book a call|services/i);
@@ -759,6 +762,89 @@ test("renders About as a personal profile instead of a services or route-design 
   assert.match(searchHtml, /href="\/about"/);
   assert.match(searchHtml, /<span>Profile<\/span>/);
   assert.match(searchHtml, /About Nino Chavez/);
+});
+
+test("states one current role, from career.ts, on every page and endpoint", async () => {
+  const title = "Director of Solutions Architecture";
+  const org = "IM Digital";
+  const [homeHtml, aboutHtml, cvHtml, nowHtml, person, contact, expertise, experience] =
+    await Promise.all([
+      htmlFor("/"),
+      htmlFor("/about"),
+      htmlFor("/cv"),
+      htmlFor("/now"),
+      render("/api/person.json").then((response) => response.json()),
+      render("/api/contact.json").then((response) => response.json()),
+      render("/api/expertise.json").then((response) => response.json()),
+      render("/api/experience.json").then((response) => response.json()),
+    ]);
+
+  // Prose and labels a visitor reads.
+  for (const [path, html] of [["/", homeHtml], ["/about", aboutHtml]]) {
+    assert.match(
+      visibleDocument(html),
+      /now work as Director of Solutions Architecture at IM Digital, an independent commerce consultancy\./,
+      path,
+    );
+  }
+  for (const [path, html] of [["/about", aboutHtml], ["/cv", cvHtml]]) {
+    assert.match(html, new RegExp(`<dt>Current role</dt><dd>${title}</dd>`), path);
+    assert.match(html, new RegExp(`<dt>Organization</dt><dd>${org}</dd>`), path);
+  }
+  // The role that ended is history on the CV and absent from current-tense copy.
+  assert.match(cvHtml, /Dec 2026 – Present/);
+  assert.match(cvHtml, /Jan 2026 – Nov 2026/);
+  assert.match(cvHtml, /commerce\.com/);
+  for (const [path, html] of [["/", homeHtml], ["/about", aboutHtml], ["/now", nowHtml]]) {
+    assert.doesNotMatch(html, /commerce\.com/, `${path} should not name the previous employer`);
+  }
+
+  // Structured data: every Person node agrees on the title and the employer.
+  for (const [path, node] of [
+    ["/", personNode(homeHtml, "/")],
+    ["/about", personNode(aboutHtml, "/about")],
+    ["/cv", personNode(cvHtml, "/cv")],
+  ]) {
+    assert.equal(node.jobTitle, title, path);
+  }
+  for (const [path, node] of [
+    ["/about", personNode(aboutHtml, "/about")],
+    ["/cv", personNode(cvHtml, "/cv")],
+    ["/api/person.json", person],
+  ]) {
+    assert.equal(node.worksFor.name, org, path);
+    assert.equal(node.worksFor.url, "https://www.imdigital.com", path);
+  }
+  const jobTitles = [title, "Action Sports Photographer", "Writer", "DJ"];
+  assert.deepEqual(person.jobTitle, jobTitles);
+  assert.deepEqual(contact.about.jobTitle, jobTitles);
+  assert.deepEqual(expertise.about.jobTitle, jobTitles);
+  assert.equal(contact.about.worksFor.name, org);
+  assert.match(person.description, /day job is Director of Solutions Architecture at IM Digital\./);
+  const alumni = person.alumniOf.map((entry) => entry.name);
+  assert.ok(alumni.includes("commerce.com"), "the previous employer is an alumnus tie");
+  assert.ok(!alumni.includes(org), "the current employer is worksFor, not alumniOf");
+
+  // The dated history: one current role, first, and the count matches the list.
+  const roles = experience.itemListElement.map((entry) => entry.item);
+  assert.equal(experience.numberOfItems, roles.length);
+  assert.deepEqual(
+    experience.itemListElement.map((entry) => entry.position),
+    roles.map((_, index) => index + 1),
+  );
+  assert.deepEqual(
+    roles.filter((role) => role.isCurrentRole).map((role) => role.worksFor.name),
+    [org],
+  );
+  assert.equal(roles[0].roleName, title);
+  assert.equal(roles[0].startDate, "2026-12");
+  assert.equal(roles[0].endDate, null);
+  assert.equal(roles[1].worksFor.name, "commerce.com");
+  assert.equal(roles[1].endDate, "2026-11");
+  // Nothing beyond the title and the firm's public description is published
+  // for the current role.
+  assert.equal(roles[0].responsibilities, undefined);
+  assert.equal(roles[0].description, "IM Digital is an independent commerce consultancy.");
 });
 
 test("ranks and caps broad site searches", async () => {
@@ -784,9 +870,9 @@ test("renders Now as current work and Links as the selected grouped directory", 
     ]);
 
   assert.match(nowHtml, /What I’m working on now/);
-  assert.match(nowHtml, /dateTime="2026-07-30">30 July 2026/);
+  assert.match(nowHtml, /dateTime="2026-12-01">1 December 2026/);
   assert.match(nowHtml, /Four things have my attention/);
-  assert.match(nowHtml, /Product architecture at commerce\.com/);
+  assert.match(nowHtml, /Solutions architecture at IM Digital/);
   assert.match(nowHtml, /Maintaining the public site/);
   assert.match(nowHtml, /Making AI-assisted work easier to verify/);
   assert.match(nowHtml, /Running the volleyball products together/);

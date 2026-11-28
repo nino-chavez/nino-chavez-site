@@ -28,16 +28,16 @@ const sitePages = [
     description:
       "Product architect, builder, tournament operator, photographer, writer, and DJ in Chicago.",
     keywords:
-      "commerce.com software architecture consulting volleyball photography music SoundCloud since 1999",
+      "IM Digital solutions architecture commerce consultancy software architecture consulting volleyball photography music SoundCloud since 1999",
   },
   {
     kind: "Current context",
     title: "Now",
     href: "/now",
     description:
-      "What I’m working on across product architecture, the public site, AI-assisted work, and volleyball operations.",
+      "What I’m working on across solutions architecture, the public site, AI-assisted work, and volleyball operations.",
     keywords:
-      "current focus commerce.com site redesign agents Blueprint Film Room volleyball Rally HQ Let's Pepper Flickday Media active July 2026",
+      "current focus IM Digital solutions architecture site redesign agents Blueprint Film Room volleyball Rally HQ Let's Pepper Flickday Media active December 2026",
   },
   {
     kind: "Directory",
