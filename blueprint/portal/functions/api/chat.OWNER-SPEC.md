@@ -48,7 +48,7 @@ The chat is the "Ask the substrate" affordance — borrowed from the reference i
 ## Model + cost
 
 - **Model:** `claude-haiku-5-5`, with `thinking: { type: 'disabled' }`: thinking tokens would count toward `max_tokens`. Disabled thinking is accepted at effort `high` or below. A refusal (`stop_reason: refusal`) returns a plain decline instead of an empty reply; Haiku has no server-side fallback.
-- **Max tokens:** 800 (single-shot response, no streaming).
+- **Max tokens:** 2048, server-selected (single-shot response, no streaming). This portal runs above the template default of 1024.
 - **System context size:** ~60KB of markdown (8 docs from `_docs/`).
 - **Typical request cost:** ~$0.0008 per call at Haiku pricing (~30K input + 200 output tokens average).
 - **Cold start:** ~500ms (Workers runtime + manifest assembly).
@@ -101,7 +101,7 @@ The chat is the "Ask the substrate" affordance — borrowed from the reference i
 **Danger zones:**
 
 - **Don't read API keys from anywhere but `env`.** Hardcoding will leak to the bundle.
-- **Don't increase `max_tokens` beyond 1500 without testing.** Pages Function execution-time limits + API rate limits both come into play.
+- **Do not raise `max_tokens` above the current 2048 without testing** (template guidance is 1500; this portal already runs higher). Pages Function execution-time limits + API rate limits both come into play.
 - **Don't add streaming without updating the widget.** Widget expects single-shot JSON.
 - **Don't change the system prompt's voice instructions casually.** They were tuned to match Nino's voice (no hedging, no cheerleading, no emoji). Changes affect every answer.
 
