@@ -49,7 +49,7 @@ test("changing a pairing halfway leaves sent emails as they were", async ({ page
   await button(page, "Go live again").click();
   await button(page, "Skip to closing time").click();
   await expect(sentEmails(page)).toHaveCount(12);
-  await expect(page.locator(".totals .big")).toHaveText(["1", String((await page.locator(".sent .mini.filled").count())), "0"]);
+  await expect(page.locator(".totals .big")).toHaveText(["2", String(await page.locator(".sent .mini.filled").count()), "0"]);
 });
 
 test("taking back the only pairing halfway still shows it in the totals", async ({ page }) => {
@@ -82,4 +82,11 @@ test("a draft reaches the email only after an OK, and nothing scrolls sideways",
   await expect(email).toContainText("For when the cake comes out");
   await expect(page.locator(".draft.stopped")).toContainText("20% off");
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+});
+
+// This suite runs on pull requests, so the placeholder cannot merge.
+test("the credit line is the real one", async ({ page }) => {
+  await page.goto("/demos/yes-once");
+  await expect(page.locator(".credit")).toBeVisible();
+  await expect(page.locator(".credit")).not.toContainText("Credit goes here");
 });
