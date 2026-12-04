@@ -648,8 +648,9 @@
     max-width: 42ch;
   }
   .credit {
-    border: 2px dashed #cfa9b1;
-    padding: 16px 18px;
+    border: 0;
+    border-top: 1px solid #cfa9b1;
+    padding: 16px 0;
     margin-top: 40px;
     max-width: 78ch;
   }

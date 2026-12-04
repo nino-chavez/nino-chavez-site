@@ -18,9 +18,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title, description, images: [image] },
 };
 
-/** Replace before this page goes public. The idea began in a shared discussion. */
 const credit = (
-  <p className="credit"><b>Credit goes here.</b> This started in a shared discussion, not with one person. Who to name, and how, has to be settled before this page goes public.</p>
+  <p className="credit">The idea grew out of a shared discussion in 2026 about smarter order emails. The approve-once rules and this demo are later work.</p>
 );
 
 export default function YesOncePage() {
