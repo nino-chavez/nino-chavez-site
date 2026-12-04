@@ -69,6 +69,8 @@ export type Email = {
   why: string;
   /** Whether the suggestion came from a pairing approved when the email was sent. */
   approved: boolean;
+  /** The pairings approved when the email was sent. */
+  yes: readonly number[];
 };
 
 /** Write one order's email using the pairings approved at that moment. */
@@ -88,8 +90,11 @@ export function decide(order: Order, yes: readonly number[]): Email {
     pairingId: pairing?.id ?? null,
     why,
     approved: approved.some((rule) => rule.add === suggestion && order.items.includes(rule.buys)),
+    yes,
   };
 }
 
 export const runDay = (yes: readonly number[]) => DAY.map((order) => decide(order, yes));
+/** Every pairing that was approved while any of these emails went out, even if it was later taken back. */
+export const approvedDuring = (emails: readonly Email[]) => [...new Set(emails.flatMap((email) => email.yes))];
 export const filled = (emails: readonly Email[]) => emails.filter((email) => email.suggestion).length;

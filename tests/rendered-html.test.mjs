@@ -513,6 +513,10 @@ test("server-renders every session and applied technique as a native route", asy
   );
 });
 
+test("the order-email demo has its real credit line, not the placeholder", async () => {
+  assert.doesNotMatch(await htmlFor("/demos/yes-once"), /Credit goes here/);
+});
+
 test("the order-email demo renders as a working shop without JavaScript", async () => {
   const html = await htmlFor("/demos/yes-once");
   assert.match(html, /<h1>You say yes once<\/h1>/);

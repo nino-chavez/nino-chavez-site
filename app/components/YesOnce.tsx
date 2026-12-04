@@ -2,7 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- Small local WebP files that the page measures and animates. */
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { aName, DAY, decide, type Email, filled, join, nameOf, PAIRINGS, PRODUCTS, type ProductId, runDay, theName } from "../yes-once/shop";
+import { aName, approvedDuring, DAY, decide, type Email, filled, join, nameOf, PAIRINGS, PRODUCTS, type ProductId, runDay, theName } from "../yes-once/shop";
 
 const PLAIN_LINE = "You might also like";
 const DRAFTS = ["For when the cake comes out", "Give that cake somewhere to stand"];
@@ -90,14 +90,15 @@ type Shop = {
   /** The three pairings whose emails are in the preview. */
   preview: number[];
   /** The last full day, kept for the comparison below the shop. */
-  finished: { yes: number[]; sent: Email[] } | null;
+  finished: Email[] | null;
 };
 const OPENING: Shop = { phase: "setting", yes: [], sent: [], choosing: false, open: null, preview: [0, 1, 2], finished: null };
 
-const close = (shop: Shop): Shop => ({ ...shop, phase: "closed", choosing: false, open: null, finished: { yes: shop.yes, sent: shop.sent } });
+const close = (shop: Shop): Shop => ({ ...shop, phase: "closed", choosing: false, open: null, finished: shop.sent });
 const writeNext = (shop: Shop): Shop => ({ ...shop, choosing: false, sent: [...shop.sent, decide(DAY[shop.sent.length], shop.yes)] });
 
-function Totals({ yes, sent }: { yes: number[]; sent: Email[] }) {
+function Totals({ sent }: { sent: Email[] }) {
+  const yes = approvedDuring(sent);
   const full = filled(sent);
   const reasons = ([["no-pairing", "No pairing of yours fitted"], ["already-bought", "They’d already bought both"]] as const)
     .map(([kind, says]) => ({ says, emails: sent.filter((email) => email.kind === kind) }))
@@ -125,7 +126,7 @@ function Days({ mine }: { mine: Shop["finished"] }) {
     { title: "One pairing approved", yes: [0] },
     { title: "Three approved", yes: [0, 1, 2] },
   ].map((day) => ({ ...day, emails: runDay(day.yes), you: false }));
-  if (mine) days.push({ title: "Your day", yes: mine.yes, emails: mine.sent, you: true });
+  if (mine) days.push({ title: "Your day", yes: approvedDuring(mine), emails: mine, you: true });
   return (
     <div className="days">
       {days.map(({ title, yes, emails, you }) => {
@@ -338,7 +339,7 @@ export function YesOnce({ credit }: { credit: ReactNode }) {
           ) : view === "live" ? (
             <div className="scene"><OneEmail email={choosing ? decide(DAY[sent.length], yes) : last!} choosing={choosing} /></div>
           ) : view === "closed" ? (
-            <div className="scene"><h2>Closing time</h2><Totals yes={yes} sent={sent} /></div>
+            <div className="scene"><h2>Closing time</h2><Totals sent={sent} /></div>
           ) : (
             <div className="scene">
               <h2>{phase === "paused" ? "Paused" : yes.length ? `${yes.length} ${yes.length === 1 ? "yes fills" : "yeses fill"} ${covered} of ${DAY.length} orders` : `Three of today’s ${DAY.length} orders`}</h2>

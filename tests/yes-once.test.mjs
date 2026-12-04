@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { DAY, decide, filled, match, PAIRINGS, runDay } from "../app/yes-once/shop.ts";
+import { approvedDuring, DAY, decide, filled, match, PAIRINGS, runDay } from "../app/yes-once/shop.ts";
 
 const everySetOfYeses = Array.from({ length: 2 ** PAIRINGS.length }, (_, bits) =>
   PAIRINGS.filter(({ id }) => bits & (1 << id)).map(({ id }) => id),
@@ -39,6 +39,13 @@ test("the check above catches wrong rules", () => {
 test("the same twelve orders fill only as far as the yeses reach", () => {
   assert.deepEqual([[], [0], [0, 1, 2]].map((yes) => filled(runDay(yes))), [0, 4, 8]);
   assert.ok(runDay([0, 1, 2, 3, 4, 5]).every((email) => !email.suggestion || email.approved));
+});
+
+test("a pairing taken back halfway still counts for the emails it filled", () => {
+  const day = DAY.map((order, index) => decide(order, index < 2 ? [0] : []));
+  assert.equal(filled(day), 1);
+  assert.deepEqual(approvedDuring(day), [0]);
+  assert.deepEqual(approvedDuring(runDay([])), []);
 });
 
 test("an empty space says why", () => {

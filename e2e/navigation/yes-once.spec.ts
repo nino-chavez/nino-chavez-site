@@ -52,6 +52,17 @@ test("changing a pairing halfway leaves sent emails as they were", async ({ page
   await expect(page.locator(".totals .big")).toHaveText(["1", String((await page.locator(".sent .mini.filled").count())), "0"]);
 });
 
+test("taking back the only pairing halfway still shows it in the totals", async ({ page }) => {
+  await arrive(page);
+  await button(page, "Go live for a pretend day").click();
+  await expect(sentEmails(page)).toHaveCount(1, { timeout: 10_000 });
+  await pairing(page, 0).click();
+  await button(page, "Go live again").click();
+  await button(page, "Skip to closing time").click();
+  await expect(page.locator(".totals .big")).toHaveText(["1", "1", "0"]);
+  await expect(page.locator(".days [data-you]")).toContainText("Cake tin, then cake stand. 1 of 12 filled");
+});
+
 test("with nothing approved, every email still goes out empty and says why", async ({ page }) => {
   await arrive(page);
   await pairing(page, 0).click();
