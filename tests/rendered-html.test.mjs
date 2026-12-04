@@ -265,12 +265,13 @@ test("preserves the canonical entity endpoints and generated root sitemap", asyn
     /^application\/xml/i,
   );
   const sitemapXml = await sitemap.text();
+  // 2026-12-04: 74 urls. The Aisles chapters gained their own page behind the shop.
   // 2026-10-10: 73 urls, including the volleyball coverage page. The Rally
   // capture technique adds one route to 18 sessions, 12 techniques, 7 learn
   // tracks, work items, and durable pages. The
   // doesNotMatch guards below are the real contract; this total exists to
   // catch a route silently dropping out of the generated map.
-  assert.equal((sitemapXml.match(/<url>/g) ?? []).length, 73);
+  assert.equal((sitemapXml.match(/<url>/g) ?? []).length, 74);
   assert.match(sitemapXml, /https:\/\/ninochavez\.co\/photography\/coverage/);
   assert.match(sitemapXml, /https:\/\/ninochavez\.co\/work\/film-room/);
   assert.doesNotMatch(sitemapXml, /\/work\/whitepapers/);
@@ -484,7 +485,8 @@ test("server-renders every session and applied technique as a native route", asy
   const routes = [
     ...index.sessions.map((entry) => ({
       entry,
-      path: `/demos/${entry.slug}`,
+      // The Aisles session opens as the shop; its chapters sit behind it.
+      path: entry.slug === "four-layouts" ? "/demos/four-layouts/record" : `/demos/${entry.slug}`,
       storyKey: `session-${entry.slug}`,
     })),
     ...index.techniques.map((entry) => ({
@@ -508,6 +510,25 @@ test("server-renders every session and applied technique as a native route", asy
       assert.doesNotMatch(html, /class="demo-source-frame"/);
     }),
   );
+});
+
+test("the Aisles session opens as the shop and says what it is without JavaScript", async () => {
+  const [html, library] = await Promise.all([htmlFor("/demos/four-layouts"), htmlFor("/demos")]);
+
+  assert.equal(titleText(html), "This Shop Won’t Ask — Nino Chavez");
+  assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
+  assert.match(html, /I built it as a prototype in 2026 and have stopped work on it/);
+  assert.match(html, /This is a recreation/);
+  assert.match(html, /Haven is a fictional shop/);
+  assert.match(html, /href="\/demos\/four-layouts\/record"/);
+  for (const shopper of ["Just looking", "In a hurry", "Comparing", "Buying a gift"]) {
+    assert.ok(html.includes(shopper), `the ending must show the ${shopper} page`);
+  }
+  assert.match(library, /This Shop Won’t Ask/);
+
+  const record = await htmlFor("/demos/four-layouts/record");
+  assert.match(record, /The full pipeline read from source/, "the chapters keep their own description");
+  assert.doesNotMatch(library, /The full pipeline read from source/);
 });
 
 test("preserves late chapters, diagrams, and rewritten internal demo links", async () => {
