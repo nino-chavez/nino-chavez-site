@@ -1,8 +1,8 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { canonicalFacet } from "../facets";
-import { replaceFilterParams } from "../filter-url";
+import { clearFilterParams, replaceFilterParams } from "../filter-url";
 import { useMemo } from "react";
 import type {
   AppliedTechnique,
@@ -35,8 +35,6 @@ export function DemoLibrary({
   sessions: DemoSession[];
   techniques: AppliedTechnique[];
 }) {
-  const router = useRouter();
-  const pathname = usePathname();
   const searchParams = useSearchParams();
 
   const query = searchParams.get("q") ?? "";
@@ -171,7 +169,7 @@ export function DemoLibrary({
           {filtered ? (
             <button
               type="button"
-              onClick={() => router.replace(pathname, { scroll: false })}
+              onClick={() => clearFilterParams()}
             >
               Clear filters
             </button>
@@ -282,7 +280,7 @@ export function DemoLibrary({
           ) : null}
           <button
             type="button"
-            onClick={() => router.replace(pathname, { scroll: false })}
+            onClick={() => clearFilterParams()}
           >
             Clear filters
           </button>

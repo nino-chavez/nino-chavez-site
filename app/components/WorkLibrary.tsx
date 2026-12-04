@@ -2,8 +2,7 @@
 
 import { isIndependentSiteHref } from "../link-destinations";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useMemo } from "react";
+import { useSearchParams } from "next/navigation";
 import {
   domains,
   forms,
@@ -16,7 +15,7 @@ import {
   workKind,
 } from "../data";
 import { canonicalFacet, offeredFacets } from "../facets";
-import { replaceFilterParams } from "../filter-url";
+import { clearFilterParams, replaceFilterParams } from "../filter-url";
 
 const shortMonths = [
   "Jan",
@@ -43,8 +42,6 @@ function facetLabel(value: string, labels: Readonly<Record<string, string>>) {
 }
 
 export function WorkLibrary({ items }: { items: WorkItem[] }) {
-  const router = useRouter();
-  const pathname = usePathname();
   const searchParams = useSearchParams();
 
   const query = searchParams.get("q") ?? "";
@@ -67,22 +64,20 @@ export function WorkLibrary({ items }: { items: WorkItem[] }) {
     });
   }
 
-  const visible = useMemo(() => {
-    const normalized = query.trim().toLowerCase();
-    return items.filter((item) => {
-      const matchesQuery =
-        !normalized ||
-        `${item.name} ${item.claim} ${item.domain} ${item.state} ${item.form}`
-          .toLowerCase()
-          .includes(normalized);
-      return (
-        matchesQuery &&
-        (!domain || item.domain === domain) &&
-        (!state || item.state === state) &&
-        (!form || item.form === form)
-      );
-    });
-  }, [domain, form, items, query, state]);
+  const normalized = query.trim().toLowerCase();
+  const visible = items.filter((item) => {
+    const matchesQuery =
+      !normalized ||
+      `${item.name} ${item.claim} ${item.domain} ${item.state} ${item.form}`
+        .toLowerCase()
+        .includes(normalized);
+    return (
+      matchesQuery &&
+      (!domain || item.domain === domain) &&
+      (!state || item.state === state) &&
+      (!form || item.form === form)
+    );
+  });
 
   const groups = domains
     .map((name) => ({
@@ -188,7 +183,7 @@ export function WorkLibrary({ items }: { items: WorkItem[] }) {
           {filtered ? (
             <button
               type="button"
-              onClick={() => router.replace(`${pathname}?view=all`, { scroll: false })}
+              onClick={() => clearFilterParams({ view: "all" })}
             >
               Clear filters
             </button>
@@ -265,7 +260,7 @@ export function WorkLibrary({ items }: { items: WorkItem[] }) {
           ) : null}
           <button
             type="button"
-            onClick={() => router.replace(`${pathname}?view=all`, { scroll: false })}
+            onClick={() => clearFilterParams({ view: "all" })}
           >
             Clear filters
           </button>

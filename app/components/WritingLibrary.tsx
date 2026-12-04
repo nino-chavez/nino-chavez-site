@@ -1,8 +1,8 @@
 "use client";
 
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { canonicalFacet } from "../facets";
-import { replaceFilterParams } from "../filter-url";
+import { clearFilterParams, replaceFilterParams } from "../filter-url";
 import { useMemo } from "react";
 import {
   writingKinds,
@@ -51,8 +51,6 @@ export function WritingLibrary({
   items: WritingItem[];
   years: string[];
 }) {
-  const router = useRouter();
-  const pathname = usePathname();
   const searchParams = useSearchParams();
 
   const query = searchParams.get("q") ?? "";
@@ -189,7 +187,7 @@ export function WritingLibrary({
           {filtered ? (
             <button
               type="button"
-              onClick={() => router.replace(pathname, { scroll: false })}
+              onClick={() => clearFilterParams()}
             >
               Clear filters
             </button>
@@ -260,7 +258,7 @@ export function WritingLibrary({
           ) : null}
           <button
             type="button"
-            onClick={() => router.replace(pathname, { scroll: false })}
+            onClick={() => clearFilterParams()}
           >
             Clear filters
           </button>
