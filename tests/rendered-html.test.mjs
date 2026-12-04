@@ -271,8 +271,9 @@ test("preserves the canonical entity endpoints and generated root sitemap", asyn
   // tracks, work items, and durable pages. The
   // doesNotMatch guards below are the real contract; this total exists to
   // catch a route silently dropping out of the generated map.
-  assert.equal((sitemapXml.match(/<url>/g) ?? []).length, 74);
+  assert.equal((sitemapXml.match(/<url>/g) ?? []).length, 75);
   assert.match(sitemapXml, /https:\/\/ninochavez\.co\/photography\/coverage/);
+  assert.match(sitemapXml, /https:\/\/ninochavez\.co\/demos\/yes-once</);
   assert.match(sitemapXml, /https:\/\/ninochavez\.co\/work\/film-room/);
   assert.doesNotMatch(sitemapXml, /\/work\/whitepapers/);
   assert.doesNotMatch(sitemapXml, /\/work\/presentations/);
@@ -510,6 +511,15 @@ test("server-renders every session and applied technique as a native route", asy
       assert.doesNotMatch(html, /class="demo-source-frame"/);
     }),
   );
+});
+
+test("the order-email demo renders as a working shop without JavaScript", async () => {
+  const html = await htmlFor("/demos/yes-once");
+  assert.match(html, /<h1>You say yes once<\/h1>/);
+  assert.equal(html.match(/class="pairing"/g)?.length, 6);
+  assert.match(html, /Three of today’s 12 orders/);
+  assert.match(html, /not a product/);
+  assert.match(html, /images\/yes-once\/share\.jpg/);
 });
 
 test("the Aisles session opens as the shop and says what it is without JavaScript", async () => {
