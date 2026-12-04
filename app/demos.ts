@@ -46,6 +46,30 @@ export type DemoSnapshot = {
 const publishedIndex = "https://nc-demos.pages.dev/content-index.json";
 const publicDemoRoot = "https://ninochavez.co/demos/";
 
+/**
+ * The Aisles session opens as a working shop that exists only on this site, so this site names
+ * and pictures it. The published index still describes the nine chapters behind it.
+ */
+const aislesShop = {
+  title: "This Shop Won’t Ask",
+  summary:
+    "Walk in and look around. Aisles was a prototype storefront that worked out why you came from how you shopped, then rearranged itself to fit.",
+  evidence:
+    "The guesses come from the prototype’s own rules and scoring. The shop and its four layouts are recreated here, and nobody asks you why you came. The nine chapters on how I built it are a link away.",
+  artifact: {
+    src: "/images/aisles/card.webp",
+    alt: "The same seven pieces of furniture laid out four ways: a magazine, a price list, a spec sheet and a gift table",
+  },
+};
+
+const publishedAisles = fallback.sessions.find((session) => session.slug === "four-layouts")!;
+/** The name and description of the nine chapters, which keep their own page. */
+export const aislesRecord = {
+  title: publishedAisles.title,
+  summary: publishedAisles.summary,
+  evidence: publishedAisles.evidence,
+};
+
 function normalize(snapshot: DemoSnapshot) {
   if (
     snapshot.schemaVersion !== 1 ||
@@ -92,7 +116,9 @@ function normalize(snapshot: DemoSnapshot) {
 
   return {
     ...snapshot,
-    sessions: snapshot.sessions,
+    sessions: snapshot.sessions.map((session) =>
+      session.slug === "four-layouts" ? { ...session, ...aislesShop } : session,
+    ),
     techniques: snapshot.techniques.map((item) => ({
       ...item,
       steps: item.principles,

@@ -1,0 +1,197 @@
+/*
+ * The Aisles demo: a shop that rearranges itself. It is the one surface that does not use the
+ * Arena ground, because the color change is how a visitor feels the shop change its mind.
+ * Everything nests under #main so the shared interior rules in profile.css do not reach in.
+ */
+.profile-site #main .aisles {
+  --shelf: #efb341;
+  --black: #17130d;
+  --soft: #5c5850;
+  --edge: max(4vw, 20px);
+  background: var(--shelf);
+  color: var(--black);
+  font: 17px/1.45 var(--display);
+  overflow-x: clip;
+  transition: background 0.45s;
+
+  &[data-shelf="hurry"] { --shelf: #f2683c; }
+  &[data-shelf="compare"] { --shelf: #a9d3bd; }
+  &[data-shelf="gift"] { --shelf: #f19ab4; }
+
+  *, *::before, *::after { box-sizing: border-box; min-width: 0; }
+  h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; max-width: none; color: inherit; }
+  ul, ol { list-style: none; }
+  button, input { font: inherit; color: inherit; border-radius: 0; letter-spacing: 0; text-transform: none; }
+  button { border: 0; padding: 0; background: none; text-align: inherit; cursor: pointer; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+  :is(a, button, input):focus-visible { outline: 3px solid var(--black); outline-offset: 3px; box-shadow: 0 0 0 3px #fff; }
+
+  /* The opening */
+  .room {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 40px;
+    min-height: max(560px, calc(100svh - 73px));
+    padding: 5vh var(--edge) 34px;
+    background: #e6bd76 url("/images/aisles/room.webp") 50% 100% / cover no-repeat;
+  }
+  .room h1 { font: 400 clamp(58px, 9.4vw, 148px)/0.98 var(--poster); letter-spacing: 0; text-transform: none; text-wrap: balance; }
+  .room-text p { max-width: 34ch; margin-top: 14px; font-size: 17px; }
+  .knows { display: flex; align-items: center; gap: 30px; padding: 18px 18px 18px 24px; background: #fff; box-shadow: 0 8px 0 var(--black); }
+  .knows p { flex: 1; font-size: 18px; }
+  .knows b { display: block; font-size: 15px; font-weight: 600; }
+  .knows button { flex: none; min-height: 60px; padding: 14px 30px 16px; background: var(--black); color: #fff; font: 400 27px/1.1 var(--poster); text-align: center; }
+
+  /* The shop, with the guess beside it */
+  .visit { display: grid; grid-template-columns: minmax(290px, 27vw) minmax(0, 1fr); gap: 3vw; min-height: 100svh; padding: 32px 0 60px var(--edge); }
+  .guess { position: sticky; top: 32px; align-self: start; }
+  .guess-name { margin: 4px 0 18px; font: 400 clamp(44px, 4.9vw, 78px)/1.02 var(--poster); text-wrap: balance; }
+  .why { display: none; }
+  .odds li { display: grid; grid-template-columns: 7.2em 1fr 2.6em; gap: 12px; align-items: center; padding: 2px 0; font-size: 15px; }
+  .odds i { display: block; height: 12px; background: var(--black); transition: width 0.45s; }
+  .odds b { text-align: right; font-weight: inherit; font-variant-numeric: tabular-nums; }
+  .odds [data-top] { font-weight: 700; }
+  .notes { margin-top: 18px; padding-top: 12px; border-top: 3px solid var(--black); font-size: 15.5px; line-height: 1.35; }
+  .notes li { padding: 5px 0; }
+  .notes li:nth-child(n + 6) { display: none; }
+  .notes b { display: block; }
+  .again { min-height: 44px; margin-top: 8px; font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+
+  .sheet { align-self: start; min-height: calc(100svh - 92px); border: 3px solid var(--black); border-right: 0; background: #fff; container-type: inline-size; }
+  .moved { padding: 13px 28px; background: var(--black); color: #fff; font-weight: 600; }
+  .shop-bar { display: flex; align-items: center; gap: 20px; padding: 14px 28px; border-bottom: 1px solid #e4e1da; font-size: 14px; }
+  .shop-bar strong { margin-right: auto; font-size: 19px; font-weight: 700; letter-spacing: -0.02em; }
+  .shop-bar > span { white-space: nowrap; }
+  .shop-bar form { display: flex; flex: 0 1 270px; }
+  .shop-bar input { flex: 1; width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid #8d887d; background: #fff; font-size: 16px; }
+  .shop-bar input::placeholder { color: #6d685f; opacity: 1; }
+  .shop-bar form button { flex: none; min-height: 44px; padding: 0 14px; background: var(--black); color: #fff; font-size: 14px; font-weight: 700; }
+
+  /* The four fixed pages */
+  .shelf { padding: 28px; font-size: 15px; background: #fff; color: var(--black); }
+  .shelf-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+  .shelf-title { font: 700 30px/1.08 var(--display); letter-spacing: -0.02em; text-transform: none; }
+  .shelf-head p:not(.shelf-title) { max-width: 46ch; margin-top: 8px; color: var(--soft); font-size: 15px; }
+  .sort { padding: 7px 12px; border: 1px solid #cfcbc2; font-size: 13px; white-space: nowrap; }
+  .tile { position: relative; }
+  .photo { position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #eeece6; }
+  .photo img { transition: transform 0.3s; }
+  .tile:has(.open):hover .photo img { transform: scale(1.04); }
+  .name { font: 700 16px/1.25 var(--display); letter-spacing: 0; text-transform: none; }
+  .tile > .photo + .name { margin-top: 12px; }
+  .open { font-weight: 700; }
+  .open::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+  .open:focus-visible { outline: 0; box-shadow: none; }
+  .open:focus-visible::after { outline: 3px solid var(--black); outline-offset: 3px; }
+  .description, .label { color: var(--soft); font-size: 14px; }
+  .description { margin-top: 3px; }
+  .price { margin-top: 6px; font-size: 15px; font-weight: 700; white-space: nowrap; }
+  .price s { margin-left: 6px; color: #6d685f; font-weight: 400; }
+  .add { position: relative; z-index: 2; display: grid; place-items: center; width: 100%; min-height: 44px; margin-top: 10px; background: var(--black); color: #fff; font-size: 14px; font-weight: 700; }
+  dl { margin-top: 10px; padding-top: 4px; border-top: 1px solid #dedad2; font-size: 13.5px; }
+  dl div { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }
+  dt { color: var(--soft); }
+  dd { font-weight: 600; text-align: right; }
+  .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 22px; }
+  .tier { margin: 24px 0 12px; font-size: 18px; font-weight: 700; }
+  .hero { display: grid; grid-template-columns: 3fr 2fr; gap: 26px; align-items: center; margin-bottom: 28px; }
+  .hero .label { margin-bottom: 6px; }
+  .hero .name { font-size: 25px; letter-spacing: -0.02em; }
+  .hero .price { font-size: 19px; }
+
+  .shelf--browse .tiles { grid-template-columns: 1fr 1fr; }
+  .shelf--hurry .tiles { grid-template-columns: repeat(4, 1fr); gap: 0; border: solid #dedad2; border-width: 1px 0 0 1px; }
+  .shelf--hurry .tile { padding: 0 12px 12px; border: solid #dedad2; border-width: 0 1px 1px 0; }
+  .shelf--hurry .photo { aspect-ratio: 1 / 0.86; margin: 0 -12px; }
+  .shelf--hurry .name { min-height: 2.5em; font-size: 14.5px; }
+  .shelf--hurry .price { font-size: 21px; }
+  .shelf--compare .tile { padding: 0 14px 14px; border: 1px solid #dedad2; }
+  .shelf--compare .photo { margin: 0 -14px; }
+  .shelf--gift .hero { padding: 20px; background: #f6ece4; }
+
+  [data-sticker] { overflow: visible; }
+  [data-sticker]::after { content: attr(data-sticker); position: absolute; right: -6px; bottom: 3px; z-index: 2; display: grid; place-items: center; width: 78px; height: 78px; padding: 8px; border-radius: 50%; background: #ffe14a; box-shadow: 0 3px 0 var(--black); font: 700 12.5px/1.1 var(--display); text-align: center; transform: rotate(9deg); pointer-events: none; }
+
+  .product { display: grid; grid-template-columns: 1.25fr 1fr; gap: 14px 30px; padding: 18px 28px 36px; }
+  .product > div { min-width: 0; }
+  .back { grid-column: 1 / -1; justify-self: start; min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  .product .photo { align-self: start; }
+  .product .name { font-size: 30px; line-height: 1.08; letter-spacing: -0.02em; }
+  .product .description { margin-top: 10px; font-size: 16px; }
+  .product .price { margin-top: 12px; font-size: 24px; }
+  .product .add { min-height: 50px; margin-top: 16px; font-size: 16px; }
+  .product dl { margin-top: 18px; font-size: 15px; }
+
+  @container (max-width: 620px) {
+    .shop-bar { gap: 12px; padding: 12px 16px; }
+    .shop-bar form { flex: 1; }
+    .moved { padding: 12px 16px; }
+    .shelf { padding: 18px 16px; }
+    .shelf-title { font-size: 25px; }
+    .hero { grid-template-columns: 1fr; gap: 14px; }
+    .hero .name { font-size: 21px; }
+    .shelf :is(.tiles) { grid-template-columns: 1fr; }
+    .shelf--hurry .tiles, .shelf--gift .tiles { grid-template-columns: 1fr 1fr; }
+    .shelf--gift .tiles { gap: 20px 16px; }
+    .shelf--compare .photo { aspect-ratio: 2 / 1; }
+    .product { grid-template-columns: 1fr; padding: 8px 16px 28px; }
+    .product .name { font-size: 26px; }
+  }
+
+  /* The ending: every page, and what leads to it */
+  .ending { padding: 64px var(--edge) 72px; background: var(--black); color: #fff; }
+  .ending h2 { max-width: 22ch; font: 400 clamp(36px, 4.6vw, 64px)/1.04 var(--poster); letter-spacing: 0; text-transform: none; text-wrap: balance; }
+  .ending > p { max-width: 60ch; margin-top: 14px; }
+  .ending h3 { font: 700 19px/1.2 var(--display); letter-spacing: 0; text-transform: none; }
+  .ending :is(a, button):focus-visible { outline-color: #ffe14a; box-shadow: none; }
+  .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin: 32px 0 56px; }
+  .four h3 { margin: 16px 0 4px; }
+  .four em { color: #ffe14a; font-style: normal; }
+  .four li > p { font-size: 15.5px; }
+  .still { container-type: inline-size; position: relative; height: 290px; overflow: hidden; background: #fff; }
+  /* A 900px page shrunk to the width of its frame. tan(atan2()) turns the length ratio into a number. */
+  .still > div { container-type: inline-size; position: absolute; width: 900px; transform: scale(0.33); transform: scale(tan(atan2(100cqw, 900px))); transform-origin: 0 0; }
+  [data-you] .still { outline: 4px solid #ffe14a; outline-offset: 4px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+  .facts h3 { margin-bottom: 10px; font: 400 27px/1.15 var(--poster); }
+  .facts p { max-width: 42ch; }
+  .facts a { color: #ffe14a; }
+  .ending .small-print { max-width: 78ch; margin-top: 48px; font-size: 14px; }
+
+  @media (max-width: 760px) {
+    .room { min-height: max(600px, calc(100svh - 73px)); padding: 22px 16px 26px; background-image: url("/images/aisles/room-phone.webp"); }
+    .room h1 { font-size: clamp(54px, 18vw, 84px); }
+    .room-text p { max-width: none; font-size: 16px; }
+    .knows { display: block; padding: 14px 16px 16px; }
+    .knows p { font-size: 16px; line-height: 1.35; }
+    .knows button { display: block; width: 100%; margin-top: 12px; }
+
+    .visit { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0 0 108px; background: #fff; }
+    .sheet { border: 0; min-height: 100svh; }
+    .guess { position: fixed; top: auto; right: 0; bottom: 0; left: 0; z-index: 20; max-height: 86svh; overflow: auto; padding: 8px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 3px solid var(--black); background: var(--shelf); transition: background 0.45s; }
+    .guess[data-hidden] { visibility: hidden; }
+    .guess-lead { display: none; }
+    .guess-name { margin: 0; padding-right: 84px; font-size: 25px; line-height: 1.3; }
+    .guess-name::before { content: "Its guess: " / ""; }
+    .why { position: absolute; top: 4px; right: 6px; display: block; min-height: 44px; padding: 0 10px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+    .guess:not([data-open]) :is(.odds, .again, .notes li:nth-child(n + 2)) { display: none; }
+    .guess:not([data-open]) .notes { margin: 0; padding: 0; border: 0; font-size: 14px; }
+    .guess:not([data-open]) .notes li { padding: 0; }
+    .guess:not([data-open]) .notes b { display: inline; }
+    .guess[data-open] .odds { margin-top: 12px; }
+
+    .ending { padding: 48px 16px 56px; }
+    .four { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+    .still { height: 210px; }
+    .facts { grid-template-columns: 1fr; gap: 30px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &, * { transition: none; }
+  }
+}
+
+.profile-site #main .aisles-after { padding-block: 28px 56px; }

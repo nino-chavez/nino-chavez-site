@@ -67,9 +67,9 @@ const recordVisuals: Partial<
     label: "Source session frame",
   },
   "aisles": {
-    src: "/work/demo-four-layouts.jpg",
-    alt: "Title frame from the Aisles session on inferred layouts",
-    label: "Source session frame",
+    src: "/images/aisles/card.webp",
+    alt: "The same seven pieces of furniture laid out four ways: a magazine, a price list, a spec sheet and a gift table",
+    label: "Recreated shop pages",
   },
   "ask-bc": {
     src: "/work/demo-asks-twice.jpg",
@@ -455,9 +455,10 @@ const recordProfiles: Record<string, RecordProfile> = {
   },
   "aisles": {
     "source": "Prototype walkthrough",
-    "introduction": "Aisles was a prototype that read the intent behind each visit—search terms, referrer, behavior on the page—and generated the category page to fit one of four inferred shopper types. Same address, same products, four different layouts, each checked against a fixed schema before it rendered. It drew its catalog from the Kibble & Co. demo store. I have stopped work on it and the hosted demo is offline; the walkthrough shows how it worked.",
+    "introduction": "Aisles was a prototype that read the intent behind each visit—search terms, referrer, behavior on the page—and generated the category page to fit one of four inferred shopper types. Same address, same products, four different layouts, each checked against a fixed schema before it rendered. It drew its catalog from the Kibble & Co. demo store. I have stopped work on it and the hosted demo is offline. I rebuilt a small version of the shop you can walk through, and the write-up behind it shows how it worked.",
     "links": [
-      { "label": "Read how Aisles worked", "href": "/demos/four-layouts" }
+      { "label": "Walk through the Aisles shop", "href": "/demos/four-layouts" },
+      { "label": "Read how Aisles worked", "href": "/demos/four-layouts/record" }
     ],
     "details": [
       {

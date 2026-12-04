@@ -20,7 +20,7 @@
     "sync:demos": "node scripts/sync-demo-index.mjs && node scripts/sync-demo-stories.mjs",
     "sync:writing": "node scripts/sync-writing-index.mjs",
     "test:audit": "npm run build && node --test tests/audit-regression.test.mjs",
-    "test:coverage": "node --experimental-strip-types --test tests/coverage.test.mjs",
+    "test:coverage": "node --experimental-strip-types --test tests/coverage.test.mjs tests/aisles-guess.test.mjs",
     "test:navigation": "npm run build && playwright test --config playwright.navigation.config.ts",
     "leads": "node scripts/coverage-leads.mjs",
     "typecheck": "tsc --noEmit -p ."

@@ -29,3 +29,24 @@ for (const { path, box, text } of libraries) {
     expect(serverRenders).toEqual([]);
   });
 }
+
+// Clearing through router.replace left the old query in the history entry until
+// the server answered, so leaving quickly and pressing Back brought it back.
+for (const { path } of libraries) {
+  test(`${path} clears its filters before the next click can happen`, async ({ page }) => {
+    const start = new URL(path, "http://site.test");
+    await page.goto(`${path}${start.search ? "&" : "?"}q=no-such-entry-1234`);
+    const clear = page.getByRole("button", { name: "Clear filters" }).first();
+    await expect(clear).toBeVisible();
+    await page.waitForLoadState("networkidle");
+
+    const search = await clear.evaluate((button: HTMLButtonElement) => {
+      button.click();
+      return window.location.search;
+    });
+
+    expect(search).toBe(start.search);
+    await expect(page.getByRole("searchbox")).toHaveValue("");
+    await expect(page.getByRole("button", { name: "Clear filters" })).toHaveCount(0);
+  });
+}

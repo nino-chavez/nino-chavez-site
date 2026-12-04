@@ -396,7 +396,7 @@ export const workItems: WorkItem[] = [
     form: "site",
     updatedAt: "2026-08-12",
     destination: {
-      label: "Read how Aisles worked",
+      label: "Walk through the Aisles shop",
       href: "/demos/four-layouts",
     },
     related: ["bc-subscriptions", "commerce-architecture"],

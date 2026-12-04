@@ -14,3 +14,11 @@ export function replaceFilterParams(update: (params: URLSearchParams) => void) {
   const { pathname } = window.location;
   window.history.replaceState(null, "", suffix ? `${pathname}?${suffix}` : pathname);
 }
+
+/** Drops every param except those given, in the same step as the click. */
+export function clearFilterParams(keep: Record<string, string> = {}) {
+  replaceFilterParams((params) => {
+    for (const name of [...params.keys()]) params.delete(name);
+    for (const [name, value] of Object.entries(keep)) params.set(name, value);
+  });
+}
