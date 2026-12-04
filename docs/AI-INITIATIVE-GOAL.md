@@ -35,8 +35,8 @@ three separate jobs:
   reference cart is verified. Product pages expose subscription choices, but
   starting or managing a subscription requires sign-in and was not executed as
   part of this proof.
-- **Preserve plus observability:** the [Aisles prospect demo](https://aisles.bcsubs.app/?observe=true)
-  keeps the Kibble shell, product facts, pricing, copy, and page structure fixed.
+- **Preserve plus observability:** the Aisles prospect demo (taken down since)
+  kept the Kibble shell, product facts, pricing, copy, and page structure fixed.
   Signals and inference can change approved product order. An explicit demo
   action can use a model only inside bounded product-order zones on Home, the
   approved PDP related-products route, and one narrowly smoked PLP route. The

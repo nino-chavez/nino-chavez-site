@@ -466,8 +466,8 @@ window.BUILDING_DATA = {
       "form": "site",
       "updatedAt": "2026-08-12",
       "destination": {
-        "label": "Open the Aisles demo",
-        "href": "https://aisles.bcsubs.app"
+        "label": "Read how Aisles worked",
+        "href": "https://ninochavez.co/demos/four-layouts"
       },
       "related": [
         "bc-subscriptions",
