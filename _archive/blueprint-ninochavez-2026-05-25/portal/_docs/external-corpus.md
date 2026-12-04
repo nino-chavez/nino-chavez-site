@@ -85,7 +85,7 @@ the citations — but the default is to not surface them on `/`.
 Per the 2026-05-25 interview, the following `wip/` items are
 experiments or exploratory and do NOT belong in the v3 receipts list:
 
-`ai-champions-kit`, `aisles-admin`, `ask-bc`, `bealls-aisles`,
+`ai-champions-kit`, `aisles-admin`, `ask-bc`,
 `brainstorming`, `claudius`, `cortex`, `ecomm`, `practice`, `simple-aes`,
 `six`, `tmp`, `tna`, `zen-loft`
 

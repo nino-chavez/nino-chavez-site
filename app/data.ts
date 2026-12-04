@@ -390,14 +390,14 @@ export const workItems: WorkItem[] = [
     slug: "aisles",
     name: "Aisles",
     claim:
-      "A storefront that reads the intent behind each visit and generates the category page to fit — same URL, same products, four different layouts.",
+      "A prototype storefront that read the intent behind each visit and generated the category page to fit — same URL, same products, four different layouts.",
     domain: "Commerce",
-    state: "live",
+    state: "paused",
     form: "site",
     updatedAt: "2026-08-12",
     destination: {
-      label: "Open the Aisles demo",
-      href: "https://aisles.bcsubs.app",
+      label: "Read how Aisles worked",
+      href: "/demos/four-layouts",
     },
     related: ["bc-subscriptions", "commerce-architecture"],
     writing: [

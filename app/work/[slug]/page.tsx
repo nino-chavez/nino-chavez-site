@@ -454,20 +454,19 @@ const recordProfiles: Record<string, RecordProfile> = {
     ]
   },
   "aisles": {
-    "source": "Live demo",
-    "introduction": "Aisles reads the intent behind each visit—search terms, referrer, behavior on the page—and generates the category page to fit one of four inferred shopper types. Same address, same products, four different layouts, each checked against a fixed schema before it renders. It draws its catalog live from the Kibble & Co. store.",
+    "source": "Prototype walkthrough",
+    "introduction": "Aisles was a prototype that read the intent behind each visit—search terms, referrer, behavior on the page—and generated the category page to fit one of four inferred shopper types. Same address, same products, four different layouts, each checked against a fixed schema before it rendered. It drew its catalog from the Kibble & Co. demo store. I have stopped work on it and the hosted demo is offline; the walkthrough shows how it worked.",
     "links": [
-      { "label": "Open the Aisles demo", "href": "https://aisles.bcsubs.app/" },
-      { "label": "Read how it works", "href": "/demos/four-layouts" }
+      { "label": "Read how Aisles worked", "href": "/demos/four-layouts" }
     ],
     "details": [
       {
         "title": "Inference, not segmentation",
-        "description": "Weighted rules over request and behavior signals decide who is probably shopping—no account, no questionnaire, no stored profile required."
+        "description": "Weighted rules over request and behavior signals decided who was probably shopping—no account, no questionnaire, no stored profile required."
       },
       {
         "title": "Generated, but never invalid",
-        "description": "The AI composes each page from a small fixed set of building blocks, and a schema check rejects anything outside it—so a generated page can differ, but it cannot break."
+        "description": "The AI composed each page from a small fixed set of building blocks, and a schema check rejected anything outside it."
       },
       {
         "title": "Pointed at a real store in a day",
