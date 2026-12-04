@@ -451,7 +451,8 @@ code {
   text-transform: uppercase;
 }
 
-.lede {
+/* Not inside a deck; see the matching exclusion in profile.css. */
+.lede:where(:not(.demo-story-surface *)) {
   margin: 24px 0 0;
   font-size: clamp(1.25rem, 2.2vw, 1.75rem);
   letter-spacing: -0.025em;
