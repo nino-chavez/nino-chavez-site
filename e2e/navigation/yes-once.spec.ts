@@ -84,7 +84,7 @@ test("a draft reaches the email only after an OK, and nothing scrolls sideways",
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
 });
 
-// This suite runs on pull requests, so the placeholder cannot merge.
+// The deploy waits for this suite, so the placeholder cannot go live. It can still be merged by hand: do not merge until this passes.
 test("the credit line is the real one", async ({ page }) => {
   await page.goto("/demos/yes-once");
   await expect(page.locator(".credit")).toBeVisible();
