@@ -325,7 +325,7 @@ export function AislesShop() {
         <section className="room" aria-labelledby="aisles-title">
           <div className="room-text">
             <h1 id="aisles-title">This shop won’t ask</h1>
-            <p>It watches how you shop and works out why you came. I built it as a prototype in 2026 and have stopped work on it. This is a recreation, and what you do in the shop stays on this page.</p>
+            <p>It watches how you shop and works out why you came. This is a recreation of Aisles, a prototype I built in 2026 and have stopped work on. What you do in the shop stays on this page.</p>
           </div>
           <div className="knows">
             <p>
