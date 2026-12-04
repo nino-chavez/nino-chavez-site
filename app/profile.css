@@ -77,9 +77,11 @@
   font-family: var(--font);
 }
 
+/* Decks set their own .lede for their own ground, which can be light. :where() keeps
+ * the exclusion from raising this rule's specificity. */
 .profile-site #main :is(.lede, .about-opening__lede, .demo-studio__lede,
   .now-opening__lede, .links-opening__lede, .privacy-opening__lede,
-  .learn-track-tagline, .coverage-lead) {
+  .learn-track-tagline, .coverage-lead):where(:not(.demo-story-surface *)) {
   max-width: 660px;
   color: var(--text);
   font-size: clamp(1.15rem, 2.5vw, 1.4rem);
