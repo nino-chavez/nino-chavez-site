@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- Small local WebP files that the page measures and animates. */
 import { type ReactNode, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { aName, approvedDuring, DAY, decide, type Email, filled, join, nameOf, PAIRINGS, PRODUCTS, type ProductId, runDay, theName } from "../yes-once/shop";
 
 const PLAIN_LINE = "You might also like";
@@ -219,18 +220,19 @@ export function YesOnce({ credit }: { credit: ReactNode }) {
     if (phase === "closed" && document.activeElement === document.body) mainButton.current?.focus({ preventScroll: true });
   }, [phase]);
 
-  /** When the pairings stack above the emails, bring whichever is about to matter into view. */
+  /** Bring the shop into view when the preamble, or on small screens anything else, has pushed it away. */
   const toTop = () => {
-    if (matchMedia("(max-width: 1000px)").matches) deskRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    const below = (deskRef.current?.getBoundingClientRect().top ?? 0) > 0;
+    if (below || matchMedia("(max-width: 1000px)").matches) deskRef.current?.scrollIntoView({ block: "start", behavior: "instant" });
   };
 
-  /** A first yes should be seen landing, so leave the site header behind if it pushes the emails out of view. */
+  /** A first yes should be seen landing, so leave the preamble behind if it pushes the emails or the main button out of view. */
   const showPreviews = () => {
     const emails = stageRef.current?.querySelector(".previews")?.getBoundingClientRect();
     const actions = stageRef.current?.querySelector(".actions")?.getBoundingClientRect();
     const desk = deskRef.current?.getBoundingClientRect();
-    if (!emails || !actions || !desk || desk.top <= 0 || !matchMedia("(max-width: 1000px)").matches) return;
-    if (emails.bottom > Math.min(actions.top, innerHeight)) deskRef.current?.scrollIntoView({ block: "start", behavior: stillMotion() ? "instant" : "smooth" });
+    if (!emails || !actions || !desk || desk.top <= 0) return;
+    if (emails.bottom > actions.top || actions.bottom > innerHeight) deskRef.current?.scrollIntoView({ block: "start", behavior: stillMotion() ? "instant" : "smooth" });
   };
 
   const stamp = (id: number) => {
@@ -261,23 +263,25 @@ export function YesOnce({ credit }: { credit: ReactNode }) {
     if (adding) { stamp(id); showPreviews(); }
   };
 
-  const goLive = () => { setShop({ ...shop, phase: "live", choosing: true, open: null }); toTop(); };
+  /** Change the scene first, then scroll: the title hides on small screens while the day runs. */
+  const changeScene = (change: (current: Shop) => Shop) => {
+    flushSync(() => setShop(change));
+    toTop();
+  };
+  const goLive = () => changeScene((current) => ({ ...current, phase: "live", choosing: true, open: null }));
   const pause = () => setShop((current) => {
     const next = current.choosing ? writeNext(current) : current;
     return next.sent.length === DAY.length ? close(next) : { ...next, phase: "paused" };
   });
   const skip = () => {
-    setShop((current) => {
+    changeScene((current) => {
       let next = current;
       while (next.sent.length < DAY.length) next = writeNext(next);
       return close(next);
     });
     mainButton.current?.focus({ preventScroll: true });
   };
-  const startOver = () => {
-    setShop({ ...shop, phase: "setting", sent: [], choosing: false, open: null });
-    toTop();
-  };
+  const startOver = () => changeScene((current) => ({ ...current, phase: "setting", sent: [], choosing: false, open: null }));
   const changePairings = () => {
     startOver();
     rootRef.current?.querySelector<HTMLElement>("[data-pairing]")?.focus({ preventScroll: true });
@@ -296,13 +300,14 @@ export function YesOnce({ credit }: { credit: ReactNode }) {
 
   return (
     <div className="yes-once" ref={rootRef} data-view={view}>
+      <section className="about" aria-label="About this demo">
+        <p><b>What this is</b>A concept I worked on in July 2026 for smarter order emails, set in a made-up baking shop. It isn’t a live product, and the first version uses no AI.</p>
+        <p><b>The idea</b>A shop decides once what goes with what. Software adds it to every order email that fits, and leaves the space empty when nothing does. Nobody checks emails one by one.</p>
+        <p><b>What to do</b>Tap a pairing and watch an email fill. Then go live for a pretend day. See which of the 12 orders your yes reaches, and why the others stay empty.</p>
+      </section>
       <div className="desk" ref={deskRef}>
         <section className="choices" aria-label="Pairings to approve">
-          <div className="words">
-            <h1>You say yes once</h1>
-            <p className="lead">Decide what goes with what. Software adds it to every order email that fits, and leaves the others empty.</p>
-            <p className="limits">An idea I worked on in July 2026, not a product. The shop is made up.</p>
-          </div>
+          <h1>You say yes once</h1>
           <p className="prompt">
             {phase === "closed" ? "Change your pairings and run the day again."
               : phase === "paused" ? "Change your pairings if you like."

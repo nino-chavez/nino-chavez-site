@@ -265,6 +265,25 @@
     border: 2px solid #fff;
   }
 
+  /* What the demo is and why, before the shop starts */
+  .about {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+    padding: 24px max(3.4vw, 20px) 28px;
+    background: var(--paper);
+  }
+  .about p {
+    max-width: 44ch;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .about b {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--red);
+    font: 400 22px/1.2 var(--sign);
+  }
   .desk {
     display: grid;
     grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
@@ -278,15 +297,6 @@
   h1 {
     font-size: clamp(40px, 5.3vw, 84px);
     color: var(--red);
-  }
-  .lead {
-    font-size: 19px;
-    margin-top: 14px;
-    max-width: 43ch;
-  }
-  .limits {
-    font-size: 15px;
-    margin-top: 8px;
   }
   .prompt {
     font-weight: 800;
@@ -745,10 +755,6 @@
       padding-top: 22px;
       padding-bottom: 20px;
     }
-    .lead {
-      font-size: 17px;
-      margin-top: 8px;
-    }
     .pairing .pair img {
       width: min(38%, 11.4vh);
     }
@@ -804,7 +810,7 @@
     }
   }
   @media (max-width: 1000px) {
-    &[data-view="live"] .words,
+    &[data-view="live"] h1,
     &[data-view="live"] .prompt {
       display: none;
     }
@@ -843,6 +849,11 @@
     }
   }
   @media (max-width: 760px) {
+    .about {
+      grid-template-columns: 1fr;
+      gap: 16px;
+      padding: 20px 16px 24px;
+    }
     .days [data-you] {
       margin: 0 -16px;
       padding: 16px;
@@ -853,15 +864,6 @@
     h1 {
       font-size: clamp(34px, 10vw, 44px);
       white-space: nowrap;
-    }
-    .lead {
-      font-size: 16px;
-      margin-top: 8px;
-      line-height: 1.35;
-    }
-    .limits {
-      font-size: 14px;
-      margin-top: 5px;
     }
     .prompt {
       font-size: 16px;
@@ -1098,14 +1100,6 @@
   @media (max-width: 760px) and (max-height: 760px) {
     .choices {
       padding: 10px 16px 6px;
-    }
-    .lead {
-      font-size: 15px;
-      margin-top: 4px;
-    }
-    .limits {
-      margin-top: 2px;
-      font-size: 13px;
     }
     .prompt {
       font-size: 15px;

@@ -522,7 +522,8 @@ test("the order-email demo renders as a working shop without JavaScript", async 
   assert.match(html, /<h1>You say yes once<\/h1>/);
   assert.equal(html.match(/class="pairing"/g)?.length, 6);
   assert.match(html, /Three of today’s 12 orders/);
-  assert.match(html, /not a product/);
+  assert.match(html, /isn’t a live product/);
+  assert.ok(html.indexOf("What this is") < html.indexOf("<h1>You say yes once"), "the preamble comes before the title");
   assert.match(html, /images\/yes-once\/share\.jpg/);
 });
 

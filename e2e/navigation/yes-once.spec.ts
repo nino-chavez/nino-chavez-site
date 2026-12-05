@@ -14,6 +14,17 @@ async function arrive(page: Page) {
   }).toPass();
 }
 
+test("the page says what the demo is before the shop starts, and steps aside once it does", async ({ page }) => {
+  await page.goto("/demos/yes-once");
+  const about = page.getByRole("region", { name: "About this demo" });
+  await expect(about).toContainText("It isn’t a live product");
+  const [intro, title] = [await about.boundingBox(), await page.getByRole("heading", { level: 1 }).boundingBox()];
+  expect(intro!.y + intro!.height).toBeLessThanOrEqual(title!.y);
+  await arrive(page);
+  await expect(page.locator(".previews .slot.full")).toBeInViewport({ ratio: 0.8 });
+  await expect(button(page, "Go live for a pretend day")).toBeInViewport({ ratio: 1 });
+});
+
 test("one yes fills the email it fits and no other, and can be taken back", async ({ page }) => {
   await arrive(page);
   await expect(page.locator(".previews .slot.full")).toHaveCount(1);
