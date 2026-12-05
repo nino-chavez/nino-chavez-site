@@ -66,6 +66,8 @@ test("the page says what the demo is before the shop starts, and gets out of the
   await expect(about).toContainText("Aisles is an online store prototype I built in 2026");
   const [intro, title] = [await about.boundingBox(), await page.getByRole("heading", { level: 1 }).boundingBox()];
   expect(intro!.y + intro!.height).toBeLessThanOrEqual(title!.y);
+  // Only the browser can write this line, so the button works once it shows.
+  await expect(page.getByText(/You’re on a (phone|computer)\. It’s/)).toBeVisible();
   await page.getByRole("button", { name: "Go in and look around" }).click();
   await expect(about).toHaveCount(0);
   await expect(shop(page)).toHaveAttribute("data-shelf", "browse");
