@@ -60,6 +60,19 @@ test("a search for a gift lays out a gift table, and leaving forgets it", async 
   await expect(shop(page)).toHaveAttribute("data-shelf", "browse");
 });
 
+test("the page says what the demo is before the shop starts, and gets out of the way inside", async ({ page }) => {
+  await page.goto("/demos/four-layouts");
+  const about = page.getByRole("region", { name: "About this demo" });
+  await expect(about).toContainText("Aisles is an online store prototype I built in 2026");
+  const [intro, title] = [await about.boundingBox(), await page.getByRole("heading", { level: 1 }).boundingBox()];
+  expect(intro!.y + intro!.height).toBeLessThanOrEqual(title!.y);
+  // Only the browser can write this line, so the button works once it shows.
+  await expect(page.getByText(/You’re on a (phone|computer)\. It’s/)).toBeVisible();
+  await page.getByRole("button", { name: "Go in and look around" }).click();
+  await expect(about).toHaveCount(0);
+  await expect(shop(page)).toHaveAttribute("data-shelf", "browse");
+});
+
 test("someone who only scrolls still sees all four pages, and the nine chapters are one link away", async ({ page }) => {
   await page.goto("/demos/four-layouts");
   await expect(page.locator(".four > li")).toHaveCount(4);
