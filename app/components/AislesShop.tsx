@@ -322,21 +322,27 @@ export function AislesShop() {
           </div>
         </section>
       ) : (
-        <section className="room" aria-labelledby="aisles-title">
-          <div className="room-text">
-            <h1 id="aisles-title">This shop won’t ask</h1>
-            <p>It watches how you shop and works out why you came. This is a recreation of Aisles, a prototype I built in 2026 and have stopped work on. What you do in the shop stays on this page.</p>
-          </div>
-          <div className="knows">
-            <p>
-              <b>Before you touch anything, it knows</b>
-              {known
-                ? `You’re on a ${known.arrival.phone ? "phone" : "computer"}. It’s ${known.when}. ${source ? `You came from ${source}.` : "You didn’t come from a site it recognizes."}`
-                : "What you’re using, what time it is, and which site you came from."}
-            </p>
-            <button type="button" onClick={goIn}>Go in and look around</button>
-          </div>
-        </section>
+        <>
+          <section className="about" aria-label="About this demo">
+            <p><b>What this is</b>Aisles is an online store prototype I built in 2026 and have stopped work on. This is a recreation you can use, set in a fictional furniture shop.</p>
+            <p><b>The idea</b>Someone buying a gift and someone in a hurry usually get the same store page. Aisles watches what you do, works out why you came, and lays out the page to suit. It never asks.</p>
+            <p><b>What to do</b>Go in and shop. Search, open a few things, add to the cart. When its guess changes, the page does too, and it tells you why. What you do stays on this page.</p>
+          </section>
+          <section className="room" aria-labelledby="aisles-title">
+            <div className="room-text">
+              <h1 id="aisles-title">This shop won’t ask</h1>
+            </div>
+            <div className="knows">
+              <p>
+                <b>Before you touch anything, it knows</b>
+                {known
+                  ? `You’re on a ${known.arrival.phone ? "phone" : "computer"}. It’s ${known.when}. ${source ? `You came from ${source}.` : "You didn’t come from a site it recognizes."}`
+                  : "What you’re using, what time it is, and which site you came from."}
+              </p>
+              <button type="button" onClick={goIn}>Go in and look around</button>
+            </div>
+          </section>
+        </>
       )}
 
       <section className="ending" ref={endRef} aria-labelledby="aisles-ending">
