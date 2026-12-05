@@ -34,12 +34,15 @@
     flex-direction: column;
     justify-content: space-between;
     gap: 40px;
-    min-height: max(560px, calc(100svh - 73px));
+    min-height: max(520px, calc(100svh - 230px));
     padding: 5vh var(--edge) 34px;
     background: #e6bd76 url("/images/aisles/room.webp") 50% 100% / cover no-repeat;
   }
+  /* What the demo is and why, before the shop starts */
+  .about { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; padding: 24px var(--edge) 28px; background: #fff; }
+  .about p { max-width: 44ch; font-size: 16px; line-height: 1.45; }
+  .about b { display: block; margin-bottom: 4px; font: 400 23px/1.2 var(--poster); }
   .room h1 { font: 400 clamp(58px, 9.4vw, 148px)/0.98 var(--poster); letter-spacing: 0; text-transform: none; text-wrap: balance; }
-  .room-text p { max-width: 34ch; margin-top: 14px; font-size: 17px; }
   .knows { display: flex; align-items: center; gap: 30px; padding: 18px 18px 18px 24px; background: #fff; box-shadow: 0 8px 0 var(--black); }
   .knows p { flex: 1; font-size: 18px; }
   .knows b { display: block; font-size: 15px; font-weight: 600; }
@@ -162,9 +165,9 @@
   .ending .small-print { max-width: 78ch; margin-top: 48px; font-size: 14px; }
 
   @media (max-width: 760px) {
-    .room { min-height: max(600px, calc(100svh - 73px)); padding: 22px 16px 26px; background-image: url("/images/aisles/room-phone.webp"); }
+    .about { grid-template-columns: 1fr; gap: 16px; padding: 20px 16px 24px; }
+    .room { min-height: 560px; padding: 22px 16px 26px; background-image: url("/images/aisles/room-phone.webp"); }
     .room h1 { font-size: clamp(54px, 18vw, 84px); }
-    .room-text p { max-width: none; font-size: 16px; }
     .knows { display: block; padding: 14px 16px 16px; }
     .knows p { font-size: 16px; line-height: 1.35; }
     .knows button { display: block; width: 100%; margin-top: 12px; }

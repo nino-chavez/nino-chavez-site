@@ -532,7 +532,7 @@ test("the Aisles session opens as the shop and says what it is without JavaScrip
 
   assert.equal(titleText(html), "This Shop Won’t Ask — Nino Chavez");
   assert.equal((html.match(/<h1\b/g) ?? []).length, 1);
-  assert.match(html, /This is a recreation of Aisles, a prototype I built in 2026 and have stopped work on/);
+  assert.match(html, /Aisles is an online store prototype I built in 2026 and have stopped work on\. This is a recreation/);
   assert.match(html, /Haven is a fictional shop/);
   assert.match(html, /href="\/demos\/four-layouts\/record"/);
   for (const shopper of ["Just looking", "In a hurry", "Comparing", "Buying a gift"]) {
