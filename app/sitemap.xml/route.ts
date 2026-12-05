@@ -29,6 +29,7 @@ export async function GET() {
       "0.6",
     ] as const),
     ["/demos/four-layouts/record", "monthly", "0.5"] as const,
+    ["/demos/yes-once", "monthly", "0.6"] as const,
     ...appliedTechniques.map((item) => [
       `/demos/applied/${item.slug}`,
       "monthly",
