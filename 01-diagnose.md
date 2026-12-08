@@ -124,6 +124,7 @@ with AI, and they lead every proof surface. Rally HQ's repo is private, so its c
 derives from the live probe (same rule as Ask BC); the photography repo is public
 (pushed 2026-06-24).
 
+<!-- derivation: research/current-state/blog-corpus.md §1 — 177 posts classified AI-relevant divided by 237 posts, rounded to 75%; research/current-state/surface-audit.md §b — approximately 2,000 duplicated lines divided by 4,822 total lines, rounded to approximately 40%. -->
 The narrative layer is the healthiest input: 237 posts, 75% AI-relevant, publishing
 active through 2026-06-16, Builder/Architect best-served; derivation is feasible today
 via the live `/blog/rss.xml`, though the richer `posts.json` and `/llms.txt` 404 on the
