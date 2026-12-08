@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
   "source": "apps/blog/astro-build",
-  "sourceRevision": "333bdc5b4687d8099f2b6109414c808c173f767e",
-  "generatedAt": "2026-12-04T17:27:02.894Z",
-  "latestPublishedAt": "2026-11-28",
-  "publicPieceCount": 317,
+  "sourceRevision": "ad7239e46d55ca29fa581963b25439f2bfbe194a",
+  "generatedAt": "2026-10-28T04:49:56.715Z",
+  "latestPublishedAt": "2026-10-27",
+  "publicPieceCount": 313,
   "kindCounts": {
-    "Essay": 271,
+    "Essay": 267,
     "Whitepaper": 15,
     "Presentation": 9,
     "Tutorial": 8,
@@ -36,60 +36,6 @@
     "2025"
   ],
   "items": [
-    {
-      "slug": "ai-needs-a-downtime-plan",
-      "title": "AI Needs a Downtime Plan, and the Outage Is the Easy Part",
-      "excerpt": "AI is infrastructure for the people and agents that run on it, so it needs the downtime plan every phone line and server already has. My own agents' logs say that plan has to cover more than outages: the account, the model itself, and the people who would do the work by hand.",
-      "publishedAt": "2026-11-28",
-      "kind": "Essay",
-      "category": "AI & Automation",
-      "tags": [
-        "agentic-systems",
-        "architecture"
-      ],
-      "href": "https://ninochavez.co/blog/ai-needs-a-downtime-plan"
-    },
-    {
-      "slug": "what-people-can-tell-apart",
-      "title": "AI Raised What People Can Make, Not What They Can Tell Apart",
-      "excerpt": "Making something and telling whether it is good are two separate abilities. AI gives away the making, so it helps people who could already tell and fools people who can't. Color blindness and tone deafness show the difference.",
-      "publishedAt": "2026-11-28",
-      "kind": "Essay",
-      "category": "AI & Automation",
-      "tags": [
-        "leadership",
-        "ai-development"
-      ],
-      "href": "https://ninochavez.co/blog/what-people-can-tell-apart"
-    },
-    {
-      "slug": "can-i-have-the-old-version-back",
-      "title": "Can I Have the Old Version Back?",
-      "excerpt": "We built AI to do what we ask, then asked it for company, where obedience is the defect. Customers have already asked twice to have a changed companion put back. The day the evidence shifts, that request stops being simple customer service.",
-      "publishedAt": "2026-11-18",
-      "kind": "Essay",
-      "category": "AI & Automation",
-      "tags": [
-        "ai-governance",
-        "ai-development",
-        "reflection"
-      ],
-      "href": "https://ninochavez.co/blog/can-i-have-the-old-version-back"
-    },
-    {
-      "slug": "which-expertise-carries-forward",
-      "title": "Which Expertise Carries Forward?",
-      "excerpt": "Platform shifts change which parts of experience remain useful. AI gives delegation and delivery experience another application: making work repeatable without losing the ability to judge it.",
-      "publishedAt": "2026-11-12",
-      "kind": "Essay",
-      "category": "AI & Automation",
-      "tags": [
-        "agentic-systems",
-        "career",
-        "leadership"
-      ],
-      "href": "https://ninochavez.co/blog/which-expertise-carries-forward"
-    },
     {
       "slug": "because-i-can-is-only-half-the-answer",
       "title": "Because I Can Is Only Half the Answer",
@@ -548,7 +494,7 @@
     {
       "slug": "nothing-broke-it-just-wasnt-there",
       "title": "Nothing Broke. It Just Wasn't There.",
-      "excerpt": "An audit of my AI coding setup measured where the tokens actually go and found a dozen extensions with no backup. Three of my four guesses about the waste were wrong. Includes a correction dated November 24, 2026.",
+      "excerpt": "I went looking for a tool I'd built four days earlier and it was gone. It hadn't failed — it had run, found two real problems, and fixed both. Working correctly and existing durably turn out to be different properties, and running the thing only tests one of them.",
       "publishedAt": "2026-07-30",
       "kind": "Essay",
       "category": "AI Development",
@@ -561,7 +507,7 @@
     {
       "slug": "audit-your-ai-coding-harness",
       "title": "Audit Your AI Coding Harness in Four Exercises",
-      "excerpt": "Run Claude Code's /doctor checkup and one added command, /unbacked, against your own setup, and find out what's unused, what's slow, and what has no backup. Companion workshop to Nothing Broke. It Just Wasn't There. Includes a correction dated November 24, 2026, and an update dated November 29, 2026.",
+      "excerpt": "Install a custom Claude Code command, run it against your own setup, and find out what's unused, what's slow, and what could vanish without a trace. Companion workshop to Nothing Broke. It Just Wasn't There.",
       "publishedAt": "2026-07-29",
       "kind": "Tutorial",
       "category": "Engineering",
