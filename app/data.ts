@@ -1145,7 +1145,7 @@ export const learnTracks: LearnTrack[] = [
       {
         kind: "Work",
         title: "AI Champions Kit",
-        href: "https://github.com/nino-chavez/ai-champions-kit",
+        href: "https://github.com/nino-chavez/agentic-ways-of-working/tree/main/champions",
         note: "A practical enablement kit for turning scattered use into team practice.",
       },
       {

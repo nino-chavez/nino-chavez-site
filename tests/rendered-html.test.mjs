@@ -623,7 +623,7 @@ test("renders seven grounded learning paths without positional placeholders", as
   const enterpriseHtml = await htmlFor("/learn/enterprise");
   assert.match(
     enterpriseHtml,
-    /href="https:\/\/github\.com\/nino-chavez\/ai-champions-kit"[^>]*target="_blank"/,
+    /href="https:\/\/github\.com\/nino-chavez\/agentic-ways-of-working\/tree\/main\/champions"[^>]*target="_blank"/,
   );
   assert.doesNotMatch(enterpriseHtml, /href="\/work\/ai-champions-kit"/);
 
