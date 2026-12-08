@@ -1,5 +1,6 @@
 {
   "name": "AI Practice Surface Rebuild Blueprint",
+  "chat": { "access": "open-capped" },
   "tagline": "Rebuilding ninochavez.co/ai into an evidence-backed enablement surface — persona-diagnosed paths, shipped proof one click deep, freshness as architecture.",
   "slices": [
     "ai-enablement"
