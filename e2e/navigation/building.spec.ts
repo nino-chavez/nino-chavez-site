@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 const selections = [
   ["minder", "iOS app"], ["flickday", "Sports-media business"],
   ["the-rotation", "Website"], ["lets-pepper", "Tournament series"],
-  ["rally-hq", "Web app"], ["cutting-board", "App"],
+  ["rally-hq", "Web app"], ["lightpost", "App"],
   ["yawn", "App"], ["work-library", "Publication library"],
 ];
 
@@ -14,7 +14,7 @@ test("Building identifies mixed work and preserves honest availability and desti
     await expect(page.locator(`[data-work="${slug}"] .work-kind`)).toHaveText(kind);
   }
   await expect(page.getByText("Internal alpha", { exact: true })).toBeVisible();
-  await expect(page.getByText("Public alpha", { exact: true })).toBeVisible();
+  await expect(page.getByText("Mac download", { exact: true })).toBeVisible();
   await expect(page.getByText("Published app preview; fictional sample day.")).toBeVisible();
   await expect(page.getByText("Public studies · private handoffs", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Visit Flickday Media" })).toHaveAttribute("href", "https://flickdaymedia.com/");
@@ -28,8 +28,8 @@ test("Building identifies mixed work and preserves honest availability and desti
 test("catalogue filters, reload, reset, return and browser Back keep their meaning", async ({ page }) => {
   await page.goto("/work");
   await page.getByRole("link", { name: "Browse all work" }).click();
-  await expect(page.locator(".work-record")).toHaveCount(34);
-  for (const name of ["Flickday", "Pepper"]) {
+  await expect(page.locator(".work-record")).toHaveCount(33);
+  for (const name of ["Flickday", "Pepper", "Lightpost"]) {
     await page.getByRole("searchbox", { name: "Search work" }).fill(name);
     await expect(page).toHaveURL(new RegExp(`q=${name}`));
     await expect(page.locator(".work-record")).toHaveCount(1);
@@ -39,18 +39,18 @@ test("catalogue filters, reload, reset, return and browser Back keep their meani
     await expect(page.locator(".work-record")).toHaveCount(1);
   }
   await page.getByRole("button", { name: "Clear filters" }).click();
-  await expect(page.locator(".work-record")).toHaveCount(34);
+  await expect(page.locator(".work-record")).toHaveCount(33);
   await page.getByRole("combobox", { name: "Format", exact: true }).selectOption("app");
-  await expect(page.locator(".work-record")).toHaveCount(7);
+  await expect(page.locator(".work-record")).toHaveCount(6);
   await page.getByRole("combobox", { name: "Format", exact: true }).selectOption("");
-  await expect(page.locator(".work-record")).toHaveCount(34);
+  await expect(page.locator(".work-record")).toHaveCount(33);
   await page.getByRole("searchbox", { name: "Search work" }).fill("no-such-work-1234");
   await expect(page.getByRole("heading", { name: "No work matches these filters." })).toBeVisible();
   await page.getByRole("button", { name: "Clear filters" }).first().click();
   await page.getByRole("link", { name: "Back to selected work" }).click();
   await expect(page.locator(".work-entry")).toHaveCount(8);
   await page.goBack();
-  await expect(page.locator(".work-record")).toHaveCount(34);
+  await expect(page.locator(".work-record")).toHaveCount(33);
 });
 
 test("old filter URLs and the catalogue hash still open the full library", async ({ page }) => {
@@ -59,7 +59,7 @@ test("old filter URLs and the catalogue hash still open the full library", async
   await expect(page.getByRole("combobox", { name: "Domain", exact: true })).toHaveValue("Volleyball");
   await page.goto("/work#work-library");
   await expect(page).toHaveURL(/view=all#work-library$/);
-  await expect(page.locator(".work-record")).toHaveCount(34);
+  await expect(page.locator(".work-record")).toHaveCount(33);
   await page.getByRole("link", { name: "Back to selected work" }).click();
   await expect(page.locator(".work-entry")).toHaveCount(8);
   await page.goto("/work?form=unknown-format");
