@@ -350,22 +350,16 @@ const recordProfiles: Record<string, RecordProfile> = {
     ]
   },
   "film-room": {
-    "source": "Private product, public summary",
-    "private": true,
-    "access": "public summary",
-    "introduction": "Film Room is a local-first assistant editor for a solo sports or event media operator. It orders attention and reduces repetitive work without making editorial decisions.",
+    "source": "Mac download",
+    "introduction": "Lightpost Studio helps one person turn a folder of sports or event footage into a highlight reel. The clips and review decisions stay on the Mac.",
     "details": [
       {
-        "title": "Review board",
-        "description": "The operator marks each clip Keep, Highlight, Reject, or Undecided and records the rationale. The app orders attention but does not make the editorial decision."
+        "title": "Review a folder",
+        "description": "Mark clips Keep, Pass or Re-cut as you watch. Reopen the event to pick up where you left off."
       },
       {
-        "title": "Inspect",
-        "description": "A larger, frame-accurate view supports trim and correction work while keeping the source footage and review record on the operator’s machine."
-      },
-      {
-        "title": "Current boundary",
-        "description": "The Desktop Review slice has an approved production design. Other workflows, native packaging, distribution, and release gates remain open."
+        "title": "Check the edit",
+        "description": "Compare a draft with its source before exporting. The built-in guide works offline."
       }
     ]
   },

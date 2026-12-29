@@ -32,7 +32,7 @@ const currentFocus = [
     state: "Building",
     title: "Making AI-assisted work easier to verify",
     description:
-      "I’m using Blueprint, Film Room, and documented work sessions to connect each decision to the work and evidence behind it without giving the tools final judgment.",
+      "I’m using Blueprint, Lightpost Studio, and documented work sessions to connect each decision to the work and evidence behind it without giving the tools final judgment.",
     href: "/demos",
     action: "See the sessions",
   },

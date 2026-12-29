@@ -76,6 +76,7 @@ export type WorkItem = {
     href: string;
   };
   detailPage?: boolean;
+  linkToDestination?: boolean;
   related?: string[];
   /**
    * Slugs in the Signal Dispatch snapshot that write about this record. Kept
@@ -89,7 +90,7 @@ export type WorkItem = {
 export const workItems: WorkItem[] = [
   // The remaining selected entries already have detailed records below.
   // This is the catalog-entry update date, not a release date.
-  ...selectedWork.filter((product) => !["rally-hq", "flickday", "lets-pepper"].includes(product.slug)).map((product) => ({
+  ...selectedWork.filter((product) => !["rally-hq", "flickday", "lets-pepper", "lightpost"].includes(product.slug)).map((product) => ({
     slug: product.slug,
     name: product.name,
     claim: `${product.summary} ${product.availability}.`,
@@ -322,13 +323,15 @@ export const workItems: WorkItem[] = [
   },
   {
     slug: "film-room",
-    name: "Film Room",
+    name: "Lightpost Studio",
     claim:
-      "A local desktop app for reviewing sports and event footage, recording decisions, and preparing editor-ready outputs.",
-    domain: "Volleyball",
-    state: "building",
+      "Mac download for Apple silicon and macOS 26 or later. Review sports footage and export a highlight reel.",
+    linkToDestination: true,
+    destination: { label: "Get Lightpost Studio", href: "https://apps.ninochavez.co/lightpost/" },
+    domain: "Media & assets",
+    state: "live",
     form: "app",
-    updatedAt: "2026-07-21",
+    updatedAt: "2026-12-29",
   },
   {
     slug: "flickday",
@@ -541,7 +544,7 @@ export const workItems: WorkItem[] = [
 ];
 
 export function workHref(item: WorkItem) {
-  return item.detailPage === false && item.destination
+  return (item.detailPage === false || item.linkToDestination) && item.destination
     ? item.destination.href
     : `/work/${item.slug}`;
 }

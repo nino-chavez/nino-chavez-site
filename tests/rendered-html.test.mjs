@@ -286,7 +286,7 @@ test("finds featured products in Building filters and site search", async () => 
   for (const [query, destination, availability] of [
     ["Minder", "https://apps.apple.com/us/app/minder-your-day/id6803974428", "On the App Store"],
     ["The Rotation", "https://therotation.tv/", "Live website"],
-    ["Cutting Board", "https://apps.ninochavez.co/cutting-board/", "Public alpha"],
+    ["Lightpost Studio", "https://apps.ninochavez.co/lightpost/", "Mac download"],
     ["Yawn", "https://apps.ninochavez.co/yawn/", "Internal alpha"],
     ["Work Library", "https://library.ninochavez.co/commerce/bc-shared-cart-pattern", "Public studies"],
   ]) {
@@ -334,13 +334,13 @@ test("renders the full-volume work and demos collections", async () => {
   assert.doesNotMatch(visibleDocument(selectedHtml), /class="library-controls"/);
   assert.match(workHtml, /Minder/);
   assert.match(workHtml, /The Rotation/);
-  assert.match(workHtml, /Cutting Board/);
+  assert.match(workHtml, /Lightpost Studio/);
   assert.match(workHtml, /Yawn/);
   assert.match(workHtml, /Source-backed publications and private handoffs/);
   assert.match(selectedHtml, /Public draft/);
   assert.match(workHtml, /id="work-library"/);
   assert.match(workHtml, /Status says what is available today/);
-  assert.match(workHtml, /34<\/strong> shown/);
+  assert.match(workHtml, /33<\/strong> shown/);
   assert.doesNotMatch(workHtml, /Nothing selected/);
   assert.doesNotMatch(workHtml, /objects in view/);
   assert.match(workHtml, /Blueprint/);
@@ -920,7 +920,7 @@ test("renders Now as current work and Links as the selected grouped directory", 
   assert.match(nowHtml, /Making AI-assisted work easier to verify/);
   assert.match(nowHtml, /Running the volleyball products together/);
   assert.doesNotMatch(nowHtml, /N0[1-4]/);
-  assert.match(nowHtml, /Blueprint, Film Room/);
+  assert.match(nowHtml, /Blueprint, Lightpost Studio/);
   assert.match(nowHtml, /Let’s Pepper events, Rally HQ/);
   assert.match(nowHtml, /Current, not exhaustive/);
   assert.equal(
@@ -1274,10 +1274,9 @@ test("grounds Work pages in public proof or an explicit private record", async (
     new RegExp('href="https://www\\.volleyrx\\.com/" target="_blank" rel="noopener noreferrer"'),
   );
 
-  assert.match(filmRoomHtml, /Private product, public summary/);
-  assert.match(filmRoomHtml, /public summary/);
-  assert.match(filmRoomHtml, /Review board/);
-  assert.match(filmRoomHtml, /Ask about this work/);
+  assert.match(filmRoomHtml, /Lightpost Studio/);
+  assert.ok(filmRoomHtml.includes("https://apps.ninochavez.co/lightpost/"));
+  assert.doesNotMatch(filmRoomHtml, /Private product, public summary/);
   assert.match(specchainHtml, /Public README and source/);
   assert.match(specchainHtml, /Recovery and remediation/);
   assert.match(
